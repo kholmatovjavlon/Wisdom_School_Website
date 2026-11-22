@@ -1,6 +1,9 @@
 from modeltranslation.translator import TranslationOptions, register
 
-from .models import FAQ, GalleryImage, LearningStage, NewsCategory, NewsPost, SiteSettings, Teacher
+from .models import (
+    FAQ, GalleryImage, LearningStage, NewsCategory, NewsPost, SiteSettings, Student, StudentExam,
+    StudentResult, StudentUniversity, Teacher,
+)
 
 
 @register(SiteSettings)
@@ -36,3 +39,23 @@ class GalleryImageTR(TranslationOptions):
 @register(FAQ)
 class FAQTR(TranslationOptions):
     fields = ("question", "answer")
+
+
+@register(Student)
+class StudentTR(TranslationOptions):
+    fields = ("full_name",)
+
+
+@register(StudentResult)
+class StudentResultTR(TranslationOptions):
+    fields = ("title", "result")
+
+
+@register(StudentUniversity)
+class StudentUniversityTR(TranslationOptions):
+    fields = ("name", "country")
+
+
+@register(StudentExam)
+class StudentExamTR(TranslationOptions):
+    fields = ("other_name", "plan")

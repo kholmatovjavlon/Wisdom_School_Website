@@ -1,0 +1,65 @@
+import datetime
+
+from django.contrib.auth import get_user_model
+from django.test import TestCase
+from django.urls import reverse
+from django.utils import translation
+
+from school.models import Student
+
+
+class StudentCardsTest(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.aziza = Student.objects.create(full_name_ru="Азиза Каримова", full_name_uz="Aziza Karimova",
+                                           grade="11-A", is_public=True)
+        cls.aziza.results.create(kind="certificate", title="IELTS", result="7.5")
+        cls.aziza.results.create(kind="sport", title_ru="Шахматы", title_uz="Shaxmat", result="1")
+        cls.aziza.universities.create(name="University of Manchester", country="UK")
+        cls.aziza.exams.create(exam="sat", date=datetime.date(2026, 12, 5), plan="1450+")
+        cls.jasur = Student.objects.create(full_name="Jasur Toshmatov", grade="10-B", is_public=True)
+        cls.hidden = Student.objects.create(full_name="Hidden Pupil", grade="9-A")
+        cls.grad = Student.objects.create(full_name="Dilshod Rahimov", is_graduate=True, graduation_year=2025,
+                                          is_public=True)
+
+    def test_list_shows_only_public_current_students(self):
+        with translation.override("ru"):
+            response = self.client.get(reverse("student_list"))
+        self.assertContains(response, "Азиза Каримова")
+        self.assertContains(response, "Jasur Toshmatov")
+        self.assertNotContains(response, "Hidden Pupil")
+        self.assertNotContains(response, "Dilshod Rahimov")
+        self.assertContains(response, "Выпускники")
+        self.assertContains(response, 'content="noindex, follow"')
+
+    def test_filter_by_class_and_graduates(self):
+        url = reverse("student_list")
+        response = self.client.get(url, {"grade": "10-B"})
+        self.assertContains(response, "Jasur Toshmatov")
+        self.assertNotContains(response, "Karimova")
+        response = self.client.get(url, {"graduates": "1"})
+        self.assertContains(response, "Dilshod Rahimov")
+        self.assertNotContains(response, "Jasur Toshmatov")
+
+    def test_detail_page(self):
+        with translation.override("ru"):
+            response = self.client.get(self.aziza.get_absolute_url())
+        self.assertContains(response, "Азиза Каримова")
+        for text in ("IELTS", "Шахматы", "University of Manchester", "SAT", "1450+", "Класс 11-A"):
+            self.assertContains(response, text)
+
+    def test_hidden_student_is_404(self):
+        self.assertEqual(self.client.get(self.hidden.get_absolute_url()).status_code, 404)
+
+    def test_menu_has_students_link(self):
+        with translation.override("uz"):
+            response = self.client.get(reverse("home"))
+            self.assertContains(response, reverse("student_list"))
+
+    def test_admin_add_and_change_pages(self):
+        admin = get_user_model().objects.create_superuser("boss", "b@example.com", "pw")
+        self.client.force_login(admin)
+        self.assertEqual(self.client.get(reverse("admin:school_student_add")).status_code, 200)
+        self.assertEqual(self.client.get(reverse("admin:school_student_change", args=[self.aziza.pk])).status_code, 200)
+        response = self.client.get(reverse("admin:school_student_changelist"), {"grade": "11-A"})
+        self.assertContains(response, "Karimova")

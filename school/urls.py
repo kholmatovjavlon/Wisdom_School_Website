@@ -13,5 +13,7 @@ urlpatterns = [
     path(_("news/<slug:slug>/"), views.news_detail, name="news_detail"),
     path(_("gallery/"), views.gallery, name="gallery"),
     path(_("contact/"), views.contact, name="contact"),
+    path(_("students/"), views.student_list, name="student_list"),
+    path(_("students/<int:pk>/"), views.student_detail, name="student_detail"),
     path(_("privacy/"), views.privacy, name="privacy"),
 ]

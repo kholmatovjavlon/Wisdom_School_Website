@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-16 15:21+0500\n"
+"POT-Creation-Date: 2026-11-22 18:44+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -30,49 +30,60 @@ msgstr ""
 msgid "English"
 msgstr ""
 
-#: school/admin.py:21
+#: school/admin.py:25
 msgid "Wisdom School — site management"
 msgstr "Wisdom School — управление сайтом"
 
-#: school/admin.py:22
+#: school/admin.py:26
 msgid "Wisdom School"
 msgstr "Wisdom School"
 
-#: school/admin.py:23
+#: school/admin.py:27
 msgid "Site content and enquiries"
 msgstr "Содержимое сайта и заявки"
 
-#: school/admin.py:35 school/context_processors.py:15
+#: school/admin.py:39 school/context_processors.py:15
 #: templates/school/home.html:219
 msgid "Contacts"
 msgstr "Контакты"
 
-#: school/admin.py:36
+#: school/admin.py:40
 msgid "Social networks"
 msgstr "Социальные сети"
 
-#: school/admin.py:37
+#: school/admin.py:41
 msgid "Header"
 msgstr "Шапка сайта"
 
-#: school/admin.py:60 school/models.py:84
+#: school/admin.py:64 school/admin.py:140 school/models.py:84
+#: school/models.py:265
 msgid "photo"
 msgstr "фото"
 
-#: school/admin.py:82 school/admin.py:93 school/models.py:127
+#: school/admin.py:86 school/admin.py:97 school/models.py:127
 #: school/models.py:162
 msgid "image"
 msgstr "изображение"
 
-#: school/admin.py:105
+#: school/admin.py:135 templates/school/student_detail.html:15
+#: templates/school/student_list.html:22
+msgid "Graduate"
+msgstr "Выпускник"
+
+#: school/admin.py:136
+#| msgid "publication date"
+msgid "Publication"
+msgstr "Публикация"
+
+#: school/admin.py:146
 msgid "Export selected to CSV (Excel)"
 msgstr "Выгрузить выбранные в CSV (Excel)"
 
-#: school/admin.py:127
+#: school/admin.py:168
 msgid "Mark as done"
 msgstr "Отметить как обработанные"
 
-#: school/admin.py:132
+#: school/admin.py:173
 msgid "Mark as in progress"
 msgstr "Отметить «в работе»"
 
@@ -106,6 +117,10 @@ msgstr "Галерея"
 #: school/context_processors.py:14 templates/base.html:125
 msgid "FAQ"
 msgstr "Вопросы"
+
+#: school/context_processors.py:20 templates/school/student_detail.html:9
+msgid "Students"
+msgstr "Ученики"
 
 #: school/forms.py:21
 msgid "I agree to the processing of my personal data."
@@ -222,7 +237,7 @@ msgstr "Светлый"
 msgid "Lavender"
 msgstr "Лавандовый"
 
-#: school/models.py:54 school/models.py:119
+#: school/models.py:54 school/models.py:119 school/models.py:304
 msgid "title"
 msgstr "название"
 
@@ -259,12 +274,13 @@ msgid "card colour"
 msgstr "цвет карточки"
 
 #: school/models.py:64 school/models.py:87 school/models.py:102
-#: school/models.py:164 school/models.py:180
+#: school/models.py:164 school/models.py:180 school/models.py:271
+#: school/models.py:309 school/models.py:324
 msgid "order"
 msgstr "порядок"
 
 #: school/models.py:65 school/models.py:88 school/models.py:165
-#: school/models.py:181
+#: school/models.py:181 school/models.py:269
 msgid "show on site"
 msgstr "показывать на сайте"
 
@@ -276,7 +292,7 @@ msgstr "ступень обучения"
 msgid "learning stages"
 msgstr "ступени обучения"
 
-#: school/models.py:81 school/models.py:235
+#: school/models.py:81 school/models.py:235 school/models.py:262
 msgid "full name"
 msgstr "ФИО"
 
@@ -465,9 +481,9 @@ msgstr "Поступление"
 msgid "School visit"
 msgstr "Посещение школы"
 
-#: school/models.py:233
+#: school/models.py:233 school/models.py:339
 msgid "Other"
-msgstr "Другое"
+msgstr "Другой"
 
 #: school/models.py:237
 msgid "subject"
@@ -480,6 +496,127 @@ msgstr "сообщение с сайта"
 #: school/models.py:248
 msgid "contact messages"
 msgstr "сообщения с сайта"
+
+#: school/models.py:263
+msgid "class"
+msgstr "класс"
+
+#: school/models.py:264
+msgid "For example: 11-A. Leave empty for graduates."
+msgstr "Например: 11-А. Для выпускников можно оставить пустым."
+
+#: school/models.py:266
+#| msgid "grades"
+msgid "graduate"
+msgstr "выпускник"
+
+#: school/models.py:267
+msgid "Shown in the “Graduates” section."
+msgstr "Показывается в разделе «Выпускники»."
+
+#: school/models.py:268
+msgid "graduation year"
+msgstr "год выпуска"
+
+#: school/models.py:270
+msgid "Only with the consent of the student's parents."
+msgstr "Только с согласия родителей ученика."
+
+#: school/models.py:272
+msgid "updated"
+msgstr "обновлено"
+
+#: school/models.py:279
+msgid "student card"
+msgstr "карточка ученика"
+
+#: school/models.py:280
+msgid "student cards"
+msgstr "карточки учеников"
+
+#: school/models.py:299
+msgid "Certificate"
+msgstr "Сертификат"
+
+#: school/models.py:300
+msgid "Sport"
+msgstr "Спорт"
+
+#: school/models.py:303
+msgid "type"
+msgstr "тип"
+
+#: school/models.py:305
+msgid "For example: IELTS 7.5, city football championship."
+msgstr "Например: IELTS 7.5, чемпионат города по футболу."
+
+#: school/models.py:306
+msgid "result / place"
+msgstr "результат / место"
+
+#: school/models.py:307
+msgid "date"
+msgstr "дата"
+
+#: school/models.py:308
+msgid "certificate image"
+msgstr "изображение сертификата"
+
+#: school/models.py:313
+msgid "result"
+msgstr "результат"
+
+#: school/models.py:314
+msgid "results (certificates and sport)"
+msgstr "результаты (сертификаты и спорт)"
+
+#: school/models.py:322
+#| msgid "Path to university"
+msgid "university"
+msgstr "университет"
+
+#: school/models.py:323
+msgid "country"
+msgstr "страна"
+
+#: school/models.py:328
+#| msgid "Path to university"
+msgid "planned university"
+msgstr "планируемый университет"
+
+#: school/models.py:329
+msgid "planned universities"
+msgstr "планируемые университеты"
+
+#: school/models.py:342 school/models.py:351
+msgid "exam"
+msgstr "экзамен"
+
+#: school/models.py:343
+#| msgid "name"
+msgid "exam name"
+msgstr "название экзамена"
+
+#: school/models.py:344
+msgid "Only if “Other” is selected."
+msgstr "Только если выбран «Другой»."
+
+#: school/models.py:345
+msgid "exam date"
+msgstr "дата экзамена"
+
+#: school/models.py:346
+msgid "plan / target score"
+msgstr "план / целевой балл"
+
+#: school/models.py:347
+#| msgid "received"
+msgid "score received"
+msgstr "полученный балл"
+
+#: school/models.py:352
+msgid "exam plan (IELTS, SAT)"
+msgstr "план экзаменов (IELTS, SAT)"
 
 #: school/urls.py:8
 msgid "about/"
@@ -514,6 +651,14 @@ msgid "contact/"
 msgstr "kontakty/"
 
 #: school/urls.py:16
+msgid "students/"
+msgstr "ucheniki/"
+
+#: school/urls.py:17
+msgid "students/<int:pk>/"
+msgstr "ucheniki/<int:pk>/"
+
+#: school/urls.py:18
 msgid "privacy/"
 msgstr "konfidentsialnost/"
 
@@ -546,6 +691,7 @@ msgid "Language"
 msgstr "Язык"
 
 #: templates/base.html:76 templates/school/partials/page_head.html:3
+#: templates/school/student_detail.html:9
 msgid "Home"
 msgstr "Главная"
 
@@ -930,8 +1076,13 @@ msgid "Read"
 msgstr "Читать"
 
 #: templates/school/partials/page_head.html:3
+#: templates/school/student_detail.html:9
 msgid "Breadcrumbs"
 msgstr "Навигационная цепочка"
+
+#: templates/school/partials/student_result.html:2
+msgid "View certificate"
+msgstr "Посмотреть сертификат"
 
 #: templates/school/privacy.html:4
 msgid "How we handle the information you share with Wisdom School."
@@ -986,3 +1137,92 @@ msgstr ""
 "Мы хотим, чтобы сайтом мог пользоваться каждый. Сайт работает на телефонах, "
 "планшетах и компьютерах, поддерживает навигацию с клавиатуры и экранные "
 "дикторы. Если что-то неудобно, пожалуйста, сообщите нам."
+
+#: templates/school/student_detail.html:3 templates/school/student_list.html:3
+msgid "Achievements, certificates and plans of Wisdom School students."
+msgstr "Достижения, сертификаты и планы учеников Wisdom School."
+
+#: templates/school/student_detail.html:9 templates/school/student_list.html:2
+#: templates/school/student_list.html:13
+msgid "Graduates"
+msgstr "Выпускники"
+
+#: templates/school/student_detail.html:16
+#: templates/school/student_list.html:22
+#, python-format
+msgid "Class %(grade)s"
+msgstr "Класс %(grade)s"
+
+#: templates/school/student_detail.html:25
+msgid "Certificates"
+msgstr "Сертификаты"
+
+#: templates/school/student_detail.html:26
+#: templates/school/student_detail.html:30
+#: templates/school/student_detail.html:36
+#: templates/school/student_detail.html:45
+msgid "Not added yet."
+msgstr "Пока не добавлено."
+
+#: templates/school/student_detail.html:29
+msgid "Sports results"
+msgstr "Спортивные результаты"
+
+#: templates/school/student_detail.html:33
+#| msgid "Path to university"
+msgid "Planned universities"
+msgstr "Планируемые университеты"
+
+#: templates/school/student_detail.html:39
+msgid "Exam plan"
+msgstr "План экзаменов"
+
+#: templates/school/student_detail.html:43
+#, python-format
+msgid "Score: %(score)s"
+msgstr "Балл: %(score)s"
+
+#: templates/school/student_detail.html:43
+msgid "Planned"
+msgstr "Запланирован"
+
+#: templates/school/student_detail.html:48
+#| msgid "grades"
+msgid "All graduates"
+msgstr "Все выпускники"
+
+#: templates/school/student_detail.html:48
+#: templates/school/student_list.html:11
+#| msgid "All news"
+msgid "All students"
+msgstr "Все ученики"
+
+#: templates/school/student_list.html:2 templates/school/student_list.html:6
+msgid "Student cards"
+msgstr "Карточки учеников"
+
+#: templates/school/student_list.html:6
+#| msgid "grades"
+msgid "Our graduates"
+msgstr "Наши выпускники"
+
+#: templates/school/student_list.html:6
+msgid ""
+"Where our graduates continue their studies and what they achieved at school."
+msgstr "Где продолжают учёбу наши выпускники и чего они добились в школе."
+
+#: templates/school/student_list.html:6
+msgid ""
+"Certificates, sports results, exam plans and the universities our students "
+"are aiming for."
+msgstr ""
+"Сертификаты, спортивные результаты, планы экзаменов и университеты, в "
+"которые стремятся наши ученики."
+
+#: templates/school/student_list.html:10
+msgid "Classes"
+msgstr "Классы"
+
+#: templates/school/student_list.html:28
+msgid "No student cards here yet."
+msgstr "Здесь пока нет карточек учеников."

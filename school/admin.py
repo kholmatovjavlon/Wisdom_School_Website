@@ -4,7 +4,7 @@ from django.contrib import admin
 from django.http import HttpResponse
 from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
-from modeltranslation.admin import TabbedTranslationAdmin
+from modeltranslation.admin import TabbedTranslationAdmin, TranslationStackedInline
 
 from .models import (
     FAQ,
@@ -15,6 +15,10 @@ from .models import (
     NewsCategory,
     NewsPost,
     SiteSettings,
+    Student,
+    StudentExam,
+    StudentResult,
+    StudentUniversity,
     Teacher,
 )
 
@@ -99,6 +103,43 @@ class GalleryImageAdmin(TabbedTranslationAdmin):
 class FAQAdmin(TabbedTranslationAdmin):
     list_display = ("question", "order", "is_active")
     list_editable = ("order", "is_active")
+
+
+class StudentResultInline(TranslationStackedInline):
+    model = StudentResult
+    extra = 0
+    fields = (("kind", "date", "order"), "title", "result", "image")
+
+
+class StudentUniversityInline(TranslationStackedInline):
+    model = StudentUniversity
+    extra = 0
+    fields = (("name", "order"), "country")
+
+
+class StudentExamInline(TranslationStackedInline):
+    model = StudentExam
+    extra = 0
+    fields = (("exam", "date", "score"), "other_name", "plan")
+
+
+@admin.register(Student)
+class StudentAdmin(TabbedTranslationAdmin):
+    list_display = ("preview", "full_name", "grade", "is_graduate", "graduation_year", "is_public", "updated_at")
+    list_display_links = ("preview", "full_name")
+    list_editable = ("is_public",)
+    list_filter = ("grade", "is_graduate", "graduation_year", "is_public")
+    search_fields = ("full_name_uz", "full_name_ru", "full_name_en", "grade")
+    fieldsets = (
+        (None, {"fields": ("full_name", "grade", "photo")}),
+        (_("Graduate"), {"fields": ("is_graduate", "graduation_year")}),
+        (_("Publication"), {"fields": ("is_public", "order")}),
+    )
+    inlines = [StudentResultInline, StudentUniversityInline, StudentExamInline]
+
+    @admin.display(description=_("photo"))
+    def preview(self, obj):
+        return thumb(obj.photo, 48)
 
 
 def export_csv(fields):

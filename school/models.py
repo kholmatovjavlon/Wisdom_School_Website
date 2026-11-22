@@ -249,3 +249,117 @@ class ContactMessage(models.Model):
 
     def __str__(self):
         return f"{self.name} — {self.get_subject_display()}"
+
+
+class PublicStudentManager(models.Manager):
+    def get_queryset(self):
+        return super().get_queryset().filter(is_public=True)
+
+
+class Student(models.Model):
+    """Personal card of a student: results, planned universities and exams."""
+
+    full_name = models.CharField(_("full name"), max_length=150)
+    grade = models.CharField(_("class"), max_length=20, blank=True,
+                             help_text=_("For example: 11-A. Leave empty for graduates."))
+    photo = models.ImageField(_("photo"), upload_to="students/", blank=True)
+    is_graduate = models.BooleanField(_("graduate"), default=False,
+                                      help_text=_("Shown in the “Graduates” section."))
+    graduation_year = models.PositiveIntegerField(_("graduation year"), null=True, blank=True)
+    is_public = models.BooleanField(_("show on site"), default=False,
+                                    help_text=_("Only with the consent of the student's parents."))
+    order = models.PositiveIntegerField(_("order"), default=0)
+    updated_at = models.DateTimeField(_("updated"), auto_now=True)
+
+    objects = models.Manager()
+    public = PublicStudentManager()
+
+    class Meta:
+        ordering = ["order", "full_name"]
+        verbose_name = _("student card")
+        verbose_name_plural = _("student cards")
+
+    def __str__(self):
+        return self.full_name
+
+    def get_absolute_url(self):
+        return reverse("student_detail", kwargs={"pk": self.pk})
+
+    @property
+    def certificates(self):
+        return [r for r in self.results.all() if r.kind == StudentResult.Kind.CERTIFICATE]
+
+    @property
+    def sports(self):
+        return [r for r in self.results.all() if r.kind == StudentResult.Kind.SPORT]
+
+
+class StudentResult(models.Model):
+    class Kind(models.TextChoices):
+        CERTIFICATE = "certificate", _("Certificate")
+        SPORT = "sport", _("Sport")
+
+    student = models.ForeignKey(Student, on_delete=models.CASCADE, related_name="results")
+    kind = models.CharField(_("type"), max_length=20, choices=Kind.choices, default=Kind.CERTIFICATE)
+    title = models.CharField(_("title"), max_length=200,
+                             help_text=_("For example: IELTS 7.5, city football championship."))
+    result = models.CharField(_("result / place"), max_length=100, blank=True)
+    date = models.DateField(_("date"), null=True, blank=True)
+    image = models.ImageField(_("certificate image"), upload_to="students/results/", blank=True)
+    order = models.PositiveIntegerField(_("order"), default=0)
+
+    class Meta:
+        ordering = ["order", "-date", "id"]
+        verbose_name = _("result")
+        verbose_name_plural = _("results (certificates and sport)")
+
+    def __str__(self):
+        return self.title
+
+
+class StudentUniversity(models.Model):
+    student = models.ForeignKey(Student, on_delete=models.CASCADE, related_name="universities")
+    name = models.CharField(_("university"), max_length=200)
+    country = models.CharField(_("country"), max_length=100, blank=True)
+    order = models.PositiveIntegerField(_("order"), default=0)
+
+    class Meta:
+        ordering = ["order", "id"]
+        verbose_name = _("planned university")
+        verbose_name_plural = _("planned universities")
+
+    def __str__(self):
+        return self.name
+
+
+class StudentExam(models.Model):
+    class Exam(models.TextChoices):
+        IELTS = "ielts", "IELTS"
+        SAT = "sat", "SAT"
+        OTHER = "other", _("Other")
+
+    student = models.ForeignKey(Student, on_delete=models.CASCADE, related_name="exams")
+    exam = models.CharField(_("exam"), max_length=20, choices=Exam.choices, default=Exam.IELTS)
+    other_name = models.CharField(_("exam name"), max_length=100, blank=True,
+                                  help_text=_("Only if “Other” is selected."))
+    date = models.DateField(_("exam date"), null=True, blank=True)
+    plan = models.CharField(_("plan / target score"), max_length=200, blank=True)
+    score = models.CharField(_("score received"), max_length=50, blank=True)
+
+    class Meta:
+        ordering = ["date", "id"]
+        verbose_name = _("exam")
+        verbose_name_plural = _("exam plan (IELTS, SAT)")
+
+    def __str__(self):
+        return self.display_name
+
+    @property
+    def display_name(self):
+        if self.exam == self.Exam.OTHER and self.other_name:
+            return self.other_name
+        return self.get_exam_display()
+
+    @property
+    def is_done(self):
+        return bool(self.score)

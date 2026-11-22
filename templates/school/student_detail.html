@@ -1,0 +1,50 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ student.full_name }} — Wisdom School{% endblock %}
+{% block description %}{% translate "Achievements, certificates and plans of Wisdom School students." %}{% endblock %}
+{% block head %}<meta name="robots" content="noindex, follow">{% endblock %}
+{% block content %}
+{% url 'student_list' as list_url %}
+<section class="page-head">
+  <div class="container">
+    <nav class="crumbs" aria-label="{% translate 'Breadcrumbs' %}"><a href="{% url 'home' %}">{% translate "Home" %}</a><span aria-hidden="true">/</span><a href="{{ list_url }}{% if student.is_graduate %}?graduates=1{% endif %}">{% if student.is_graduate %}{% translate "Graduates" %}{% else %}{% translate "Students" %}{% endif %}</a></nav>
+    <div class="profile">
+      <span class="student-photo student-photo--lg">{% include "school/partials/student_photo.html" %}</span>
+      <div>
+        <h1>{{ student.full_name }}</h1>
+        <p class="profile__tags">
+          {% if student.is_graduate %}<span class="chip">{% translate "Graduate" %}{% if student.graduation_year %} {{ student.graduation_year }}{% endif %}</span>{% endif %}
+          {% if student.grade %}<span class="chip">{% blocktranslate with grade=student.grade %}Class {{ grade }}{% endblocktranslate %}</span>{% endif %}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container profile-grid">
+    <div class="profile-block">
+      <h2 class="profile-block__title">{% include "school/partials/icon.html" with name="award" %}{% translate "Certificates" %}</h2>
+      {% for r in student.certificates %}{% include "school/partials/student_result.html" %}{% empty %}<p class="empty">{% translate "Not added yet." %}</p>{% endfor %}
+    </div>
+    <div class="profile-block">
+      <h2 class="profile-block__title">{% include "school/partials/icon.html" with name="trophy" %}{% translate "Sports results" %}</h2>
+      {% for r in student.sports %}{% include "school/partials/student_result.html" %}{% empty %}<p class="empty">{% translate "Not added yet." %}</p>{% endfor %}
+    </div>
+    <div class="profile-block">
+      <h2 class="profile-block__title">{% include "school/partials/icon.html" with name="cap" %}{% translate "Planned universities" %}</h2>
+      {% for u in student.universities.all %}
+      <div class="row-item"><div><b>{{ u.name }}</b>{% if u.country %}<small>{{ u.country }}</small>{% endif %}</div></div>
+      {% empty %}<p class="empty">{% translate "Not added yet." %}</p>{% endfor %}
+    </div>
+    <div class="profile-block">
+      <h2 class="profile-block__title">{% include "school/partials/icon.html" with name="calendar" %}{% translate "Exam plan" %}</h2>
+      {% for e in student.exams.all %}
+      <div class="row-item">
+        <div><b>{{ e.display_name }}</b>{% if e.plan %}<small>{{ e.plan }}</small>{% endif %}</div>
+        <div class="row-item__side">{% if e.date %}<time datetime="{{ e.date|date:'Y-m-d' }}">{{ e.date|date:"j E Y" }}</time>{% endif %}{% if e.score %}<span class="chip">{% blocktranslate with score=e.score %}Score: {{ score }}{% endblocktranslate %}</span>{% elif e.date %}<span class="pill-soft">{% translate "Planned" %}</span>{% endif %}</div>
+      </div>
+      {% empty %}<p class="empty">{% translate "Not added yet." %}</p>{% endfor %}
+    </div>
+  </div>
+  <div class="container"><p style="margin-top:32px"><a class="link" href="{{ list_url }}{% if student.is_graduate %}?graduates=1{% endif %}">← {% if student.is_graduate %}{% translate "All graduates" %}{% else %}{% translate "All students" %}{% endif %}</a></p></div>
+</section>
+{% endblock %}

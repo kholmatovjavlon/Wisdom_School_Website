@@ -1,5 +1,5 @@
 from django.conf import settings
-from django.urls import translate_url
+from django.urls import reverse, translate_url
 from django.utils.translation import gettext_lazy as _
 
 from .models import SiteSettings
@@ -15,6 +15,11 @@ MENU = [
     ("contact", _("Contacts")),
 ]
 
+# Separate pages shown in the menu after the landing-page sections.
+MENU_PAGES = [
+    ("students", "student_list", _("Students")),
+]
+
 
 def site(request):
     path = request.get_full_path()
@@ -24,6 +29,7 @@ def site(request):
     ]
     return {
         "menu_items": MENU,
+        "menu_pages": [(key, reverse(name), label) for key, name, label in MENU_PAGES],
         "site_settings": SiteSettings.load(),
         "language_links": languages,
         "site_url": request.build_absolute_uri("/").rstrip("/"),

@@ -1,0 +1,4 @@
+<div class="row-item">
+  <div><b>{{ r.title }}</b>{% if r.result %}<small>{{ r.result }}</small>{% endif %}{% if r.image %}<a class="link" href="{{ r.image.url }}" target="_blank" rel="noopener">{% load i18n %}{% translate "View certificate" %}</a>{% endif %}</div>
+  {% if r.date %}<div class="row-item__side"><time datetime="{{ r.date|date:'Y-m-d' }}">{{ r.date|date:"E Y" }}</time></div>{% endif %}
+</div>

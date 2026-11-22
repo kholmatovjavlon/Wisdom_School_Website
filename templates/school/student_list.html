@@ -1,0 +1,31 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% if graduates %}{% translate "Graduates" %}{% else %}{% translate "Student cards" %}{% endif %} — Wisdom School{% endblock %}
+{% block description %}{% translate "Achievements, certificates and plans of Wisdom School students." %}{% endblock %}
+{% block head %}<meta name="robots" content="noindex, follow">{% endblock %}
+{% block content %}
+{% if graduates %}{% translate "Our graduates" as title %}{% translate "Where our graduates continue their studies and what they achieved at school." as lead %}{% else %}{% translate "Student cards" as title %}{% translate "Certificates, sports results, exam plans and the universities our students are aiming for." as lead %}{% endif %}
+{% include "school/partials/page_head.html" with title=title lead=lead %}
+<section class="section section--alt" id="students">
+  <div class="container">
+    <nav class="tabs" aria-label="{% translate 'Classes' %}">
+      <a href="{% url 'student_list' %}#students"{% if not graduates and not active_grade %} aria-current="true"{% endif %}>{% translate "All students" %}</a>
+      {% for g in grades %}<a href="?grade={{ g|urlencode }}#students"{% if not graduates and active_grade == g %} aria-current="true"{% endif %}>{{ g }}</a>{% endfor %}
+      {% if has_graduates %}<a href="?graduates=1#students"{% if graduates %} aria-current="true"{% endif %}>{% translate "Graduates" %}</a>{% endif %}
+    </nav>
+    {% if students %}
+    <div class="students">
+      {% for student in students %}
+      <a class="student-card" href="{{ student.get_absolute_url }}">
+        <span class="student-photo">{% include "school/partials/student_photo.html" %}</span>
+        <span class="student-card__body">
+          <b>{{ student.full_name }}</b>
+          <span class="student-card__meta">{% if student.is_graduate %}{% translate "Graduate" %}{% if student.graduation_year %} {{ student.graduation_year }}{% endif %}{% elif student.grade %}{% blocktranslate with grade=student.grade %}Class {{ grade }}{% endblocktranslate %}{% endif %}</span>
+          {% with unis=student.universities.all %}{% if unis %}<span class="student-card__unis">{% include "school/partials/icon.html" with name="pin" %}{% for u in unis|slice:":2" %}{{ u.name }}{% if not forloop.last %}, {% endif %}{% endfor %}{% if unis|length > 2 %} +{{ unis|length|add:"-2" }}{% endif %}</span>{% endif %}{% endwith %}
+        </span>
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}<p class="empty">{% translate "No student cards here yet." %}</p>{% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -8,7 +8,7 @@ from django.utils.translation import gettext as _
 from django.views.decorators.http import require_GET
 
 from .forms import AdmissionEnquiryForm
-from .models import FAQ, GalleryImage, LearningStage, NewsCategory, NewsPost, Teacher
+from .models import FAQ, GalleryImage, LearningStage, NewsCategory, NewsPost, Student, Teacher
 from .notifications import notify_staff
 
 
@@ -95,6 +95,40 @@ def news_detail(request, slug):
     post = get_object_or_404(NewsPost.published.select_related("category"), slug=slug)
     more = NewsPost.published.exclude(pk=post.pk).select_related("category")[:3]
     return render(request, "school/news_detail.html", {"nav": "news", "post": post, "more": more})
+
+
+def student_list(request):
+    students = Student.public.all()
+    grades = sorted(set(students.filter(is_graduate=False).exclude(grade="").values_list("grade", flat=True)),
+                    key=_grade_key)
+    has_graduates = students.filter(is_graduate=True).exists()
+    graduates = request.GET.get("graduates") == "1"
+    grade = request.GET.get("grade", "")
+    if graduates:
+        listing = students.filter(is_graduate=True).order_by("-graduation_year", "order", "full_name")
+    else:
+        listing = students.filter(is_graduate=False)
+        if grade:
+            listing = listing.filter(grade=grade)
+    return render(request, "school/student_list.html", {
+        "nav": "students",
+        "students": listing.prefetch_related("universities"),
+        "grades": grades,
+        "active_grade": grade,
+        "graduates": graduates,
+        "has_graduates": has_graduates,
+    })
+
+
+def _grade_key(grade):
+    digits = "".join(ch for ch in grade if ch.isdigit())
+    return (int(digits) if digits else 99, grade)
+
+
+def student_detail(request, pk):
+    student = get_object_or_404(
+        Student.public.prefetch_related("results", "universities", "exams"), pk=pk)
+    return render(request, "school/student_detail.html", {"nav": "students", "student": student})
 
 
 def privacy(request):
