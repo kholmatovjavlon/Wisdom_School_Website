@@ -1,0 +1,37 @@
+{% extends 'admin/base.html' %}
+{% load i18n %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title|default:_('Django site admin') }}{% endblock %}
+
+{% block branding %}
+    {% include "unfold/helpers/site_branding.html" %}
+{% endblock %}
+
+{% block content %}
+<div class="ws-dash">
+    <section class="ws-dash__hello">
+        <h1>{% blocktranslate with name=request.user.get_short_name|default:request.user.get_username %}Hello, {{ name }}!{% endblocktranslate %}</h1>
+        <p>{% translate "What would you like to do? The most common actions are below, everything else is in the menu on the left." %}</p>
+    </section>
+
+    <section class="ws-dash__stats">
+        {% for s in dashboard_stats %}
+        <a class="ws-stat{% if s.highlight %} ws-stat--hi{% endif %}" href="{{ s.url }}">
+            <span class="material-symbols-outlined">{{ s.icon }}</span>
+            <b>{{ s.value }}</b>
+            <span>{{ s.label }}</span>
+        </a>
+        {% endfor %}
+    </section>
+
+    <h2 class="ws-dash__title">{% translate "Quick actions" %}</h2>
+    <section class="ws-dash__actions">
+        {% for a in dashboard_actions %}
+        <a class="ws-action" href="{{ a.url }}">
+            <span class="material-symbols-outlined">{{ a.icon }}</span>
+            <span><b>{{ a.title }}</b><small>{{ a.hint }}</small></span>
+        </a>
+        {% endfor %}
+    </section>
+</div>
+{% endblock %}

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-22 18:44+0500\n"
+"POT-Creation-Date: 2026-11-22 19:57+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,72 +18,153 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: config/settings.py:118
+#: config/settings.py:122
 msgid "O‘zbekcha"
 msgstr ""
 
-#: config/settings.py:119
+#: config/settings.py:123
 msgid "Русский"
 msgstr ""
 
-#: config/settings.py:120
+#: config/settings.py:124
 msgid "English"
 msgstr ""
 
-#: school/admin.py:25
+#: config/settings.py:199
+msgid "Site management"
+msgstr "Saytni boshqarish"
+
+#: config/settings.py:228
+msgid "Requests"
+msgstr "Arizalar"
+
+#: config/settings.py:231
+msgid "Admissions enquiries"
+msgstr "Qabul arizalari"
+
+#: config/settings.py:232
+msgid "Contact messages"
+msgstr "Saytdan xabarlar"
+
+#: config/settings.py:236 school/context_processors.py:20
+#: templates/base.html:125 templates/school/student_detail.html:9
+msgid "Students"
+msgstr "O‘quvchilar"
+
+#: config/settings.py:239 school/dashboard.py:15
+#: templates/school/student_list.html:2 templates/school/student_list.html:6
+msgid "Student cards"
+msgstr "O‘quvchi kartalari"
+
+#: config/settings.py:243
+msgid "Site content"
+msgstr "Sayt kontenti"
+
+#: config/settings.py:246 school/dashboard.py:17 templates/base.html:124
+#: templates/school/home.html:141 templates/school/news_detail.html:9
+#: templates/school/news_list.html:2
+msgid "News"
+msgstr "Yangiliklar"
+
+#: config/settings.py:247
+msgid "News categories"
+msgstr "Yangilik toifalari"
+
+#: config/settings.py:248 school/context_processors.py:12
+#: school/dashboard.py:29 templates/base.html:123
+#: templates/school/home.html:98
+msgid "Teachers"
+msgstr "O‘qituvchilar"
+
+#: config/settings.py:249
+msgid "Learning stages"
+msgstr "Ta’lim bosqichlari"
+
+#: config/settings.py:250 school/context_processors.py:13
+#: school/dashboard.py:19 templates/school/home.html:119
+msgid "Gallery"
+msgstr "Galereya"
+
+#: config/settings.py:251 school/context_processors.py:14
+#: templates/base.html:126
+msgid "FAQ"
+msgstr "Savollar"
+
+#: config/settings.py:255
+msgid "Settings"
+msgstr "Sozlamalar"
+
+#: config/settings.py:258
+msgid "Contacts and social networks"
+msgstr "Kontaktlar va ijtimoiy tarmoqlar"
+
+#: config/settings.py:259
+msgid "Administrators"
+msgstr "Administratorlar"
+
+#: config/settings.py:260
+msgid "Groups and permissions"
+msgstr "Guruhlar va huquqlar"
+
+#: school/admin.py:70
+msgid "Fill in this field at least in one language."
+msgstr "Bu maydonni kamida bitta tilda to‘ldiring."
+
+#: school/admin.py:107
 msgid "Wisdom School — site management"
 msgstr "Wisdom School — saytni boshqarish"
 
-#: school/admin.py:26
+#: school/admin.py:108
 msgid "Wisdom School"
 msgstr "Wisdom School"
 
-#: school/admin.py:27
-msgid "Site content and enquiries"
-msgstr "Sayt kontenti va arizalar"
+#: school/admin.py:109 school/unfold_strings.py:85 templates/base.html:76
+#: templates/school/partials/page_head.html:3
+#: templates/school/student_detail.html:9
+msgid "Home"
+msgstr "Bosh sahifa"
 
-#: school/admin.py:39 school/context_processors.py:15
+#: school/admin.py:121 school/context_processors.py:15 school/dashboard.py:31
 #: templates/school/home.html:219
 msgid "Contacts"
 msgstr "Kontaktlar"
 
-#: school/admin.py:40
+#: school/admin.py:122
 msgid "Social networks"
 msgstr "Ijtimoiy tarmoqlar"
 
-#: school/admin.py:41
+#: school/admin.py:123
 msgid "Header"
 msgstr "Sayt sarlavhasi"
 
-#: school/admin.py:64 school/admin.py:140 school/models.py:84
+#: school/admin.py:146 school/admin.py:222 school/models.py:84
 #: school/models.py:265
 msgid "photo"
 msgstr "rasm"
 
-#: school/admin.py:86 school/admin.py:97 school/models.py:127
+#: school/admin.py:168 school/admin.py:179 school/models.py:127
 #: school/models.py:162
 msgid "image"
 msgstr "rasm"
 
-#: school/admin.py:135 templates/school/student_detail.html:15
+#: school/admin.py:217 templates/school/student_detail.html:15
 #: templates/school/student_list.html:22
 msgid "Graduate"
 msgstr "Bitiruvchi"
 
-#: school/admin.py:136
-#| msgid "publication date"
+#: school/admin.py:218
 msgid "Publication"
 msgstr "Nashr"
 
-#: school/admin.py:146
+#: school/admin.py:228
 msgid "Export selected to CSV (Excel)"
 msgstr "Tanlanganlarni CSV (Excel) ga yuklash"
 
-#: school/admin.py:168
+#: school/admin.py:250
 msgid "Mark as done"
 msgstr "Bajarildi deb belgilash"
 
-#: school/admin.py:173
+#: school/admin.py:255
 msgid "Mark as in progress"
 msgstr "«Jarayonda» deb belgilash"
 
@@ -105,22 +186,49 @@ msgstr "Ta’lim"
 msgid "Directions"
 msgstr "Yo‘nalishlar"
 
-#: school/context_processors.py:12 templates/base.html:123
-#: templates/school/home.html:98
-msgid "Teachers"
-msgstr "O‘qituvchilar"
+#: school/dashboard.py:13
+msgid "New admissions enquiries"
+msgstr "Yangi qabul arizalari"
 
-#: school/context_processors.py:13 templates/school/home.html:119
-msgid "Gallery"
-msgstr "Galereya"
+#: school/dashboard.py:23
+msgid "Add a student"
+msgstr "O‘quvchi qo‘shish"
 
-#: school/context_processors.py:14 templates/base.html:125
-msgid "FAQ"
-msgstr "Savollar"
+#: school/dashboard.py:23
+msgid "Card with results, universities and exams"
+msgstr "Natijalar, universitetlar va imtihonlar kartasi"
 
-#: school/context_processors.py:20 templates/school/student_detail.html:9
-msgid "Students"
-msgstr "O‘quvchilar"
+#: school/dashboard.py:25
+msgid "Write news"
+msgstr "Yangilik yozish"
+
+#: school/dashboard.py:25
+msgid "Appears in the news section of the site"
+msgstr "Saytdagi yangiliklar bo‘limida chiqadi"
+
+#: school/dashboard.py:27
+msgid "Add a photo"
+msgstr "Rasm qo‘shish"
+
+#: school/dashboard.py:27
+msgid "To the gallery on the home page"
+msgstr "Bosh sahifadagi galereyaga"
+
+#: school/dashboard.py:29
+msgid "Add or edit teachers"
+msgstr "O‘qituvchilarni qo‘shish yoki tahrirlash"
+
+#: school/dashboard.py:31
+msgid "Phone, address, social networks"
+msgstr "Telefon, manzil, ijtimoiy tarmoqlar"
+
+#: school/dashboard.py:33
+msgid "Open the site"
+msgstr "Saytni ochish"
+
+#: school/dashboard.py:33
+msgid "See how everything looks"
+msgstr "Hammasi qanday ko‘rinishini ko‘rish"
 
 #: school/forms.py:21
 msgid "I agree to the processing of my personal data."
@@ -229,9 +337,9 @@ msgstr "sayt sozlamalari"
 msgid "Site settings"
 msgstr "Sayt sozlamalari"
 
-#: school/models.py:49
+#: school/models.py:49 school/unfold_strings.py:31
 msgid "Light"
-msgstr "Och"
+msgstr "Yorug‘"
 
 #: school/models.py:50
 msgid "Lavender"
@@ -506,7 +614,6 @@ msgid "For example: 11-A. Leave empty for graduates."
 msgstr "Masalan: 11-A. Bitiruvchilar uchun bo‘sh qoldirish mumkin."
 
 #: school/models.py:266
-#| msgid "grades"
 msgid "graduate"
 msgstr "bitiruvchi"
 
@@ -571,7 +678,6 @@ msgid "results (certificates and sport)"
 msgstr "natijalar (sertifikatlar va sport)"
 
 #: school/models.py:322
-#| msgid "Path to university"
 msgid "university"
 msgstr "universitet"
 
@@ -580,7 +686,6 @@ msgid "country"
 msgstr "davlat"
 
 #: school/models.py:328
-#| msgid "Path to university"
 msgid "planned university"
 msgstr "rejalashtirilgan universitet"
 
@@ -593,7 +698,6 @@ msgid "exam"
 msgstr "imtihon"
 
 #: school/models.py:343
-#| msgid "name"
 msgid "exam name"
 msgstr "imtihon nomi"
 
@@ -610,13 +714,456 @@ msgid "plan / target score"
 msgstr "reja / maqsad ball"
 
 #: school/models.py:347
-#| msgid "received"
 msgid "score received"
 msgstr "olingan ball"
 
 #: school/models.py:352
 msgid "exam plan (IELTS, SAT)"
 msgstr "imtihonlar rejasi (IELTS, SAT)"
+
+#: school/unfold_strings.py:8
+msgid "Search apps and models..."
+msgstr "Bo‘limlar bo‘yicha qidiruv..."
+
+#: school/unfold_strings.py:9
+msgid "Type to search"
+msgstr "Qidirish uchun yozing"
+
+#: school/unfold_strings.py:10
+msgid "Filters"
+msgstr "Filtrlar"
+
+#: school/unfold_strings.py:11
+msgid "Apply Filters"
+msgstr "Filtrlarni qo‘llash"
+
+#: school/unfold_strings.py:12
+msgid "Clear all filters"
+msgstr "Barcha filtrlarni tozalash"
+
+#: school/unfold_strings.py:13
+msgid "Reset filters"
+msgstr "Filtrlarni tozalash"
+
+#: school/unfold_strings.py:14
+msgid "Choose file to upload"
+msgstr "Faylni tanlang"
+
+#: school/unfold_strings.py:15
+msgid "Current file"
+msgstr "Joriy fayl"
+
+#: school/unfold_strings.py:16
+msgid "Image preview"
+msgstr "Rasmni ko‘rish"
+
+#: school/unfold_strings.py:17
+msgid "Add new item"
+msgstr "Qo‘shish"
+
+#: school/unfold_strings.py:18
+msgid "Add row"
+msgstr "Qator qo‘shish"
+
+#: school/unfold_strings.py:19
+msgid "All applications"
+msgstr "Barcha bo‘limlar"
+
+#: school/unfold_strings.py:20
+msgid "Return to site"
+msgstr "Saytga qaytish"
+
+#: school/unfold_strings.py:21
+msgid "View site"
+msgstr "Saytni ochish"
+
+#: school/unfold_strings.py:22
+msgid "View on site"
+msgstr "Saytda ko‘rish"
+
+#: school/unfold_strings.py:23
+msgid "Log out"
+msgstr "Chiqish"
+
+#: school/unfold_strings.py:24 school/unfold_strings.py:83
+msgid "Log in"
+msgstr "Kirish"
+
+#: school/unfold_strings.py:25 school/unfold_strings.py:102
+msgid "Log in again"
+msgstr "Qayta kirish"
+
+#: school/unfold_strings.py:26
+msgid "Change password"
+msgstr "Parolni o‘zgartirish"
+
+#: school/unfold_strings.py:27
+msgid "Welcome back to"
+msgstr "Xush kelibsiz:"
+
+#: school/unfold_strings.py:28
+msgid "Welcome"
+msgstr "Xush kelibsiz"
+
+#: school/unfold_strings.py:29
+msgid "Forgotten your password or username?"
+msgstr "Parol yoki loginni unutdingizmi?"
+
+#: school/unfold_strings.py:30
+msgid "Toggle password visibility"
+msgstr "Parolni ko‘rsatish / yashirish"
+
+#: school/unfold_strings.py:32
+msgid "Dark"
+msgstr "Qorong‘i"
+
+#: school/unfold_strings.py:33
+msgid "System"
+msgstr "Tizimdagidek"
+
+#: school/unfold_strings.py:34
+msgid "No results found"
+msgstr "Hech narsa topilmadi"
+
+#: school/unfold_strings.py:35
+msgid "No results matching your query"
+msgstr "So‘rov bo‘yicha hech narsa topilmadi"
+
+#: school/unfold_strings.py:36
+msgid ""
+"This page yielded into no results. Create a new item or reset your filters."
+msgstr ""
+"Bu yerda hozircha hech narsa yo‘q. Yangi yozuv qo‘shing yoki filtrlarni "
+"tozalang."
+
+#: school/unfold_strings.py:37
+msgid "Recent searches"
+msgstr "So‘nggi qidiruvlar"
+
+#: school/unfold_strings.py:38
+msgid "No recent searches"
+msgstr "So‘nggi qidiruvlar yo‘q"
+
+#: school/unfold_strings.py:39
+msgid "Run the selected action"
+msgstr "Tanlangan amalni bajarish"
+
+#: school/unfold_strings.py:40
+msgid "Select action"
+msgstr "Amalni tanlang"
+
+#: school/unfold_strings.py:41
+msgid "Select action to run"
+msgstr "Bajariladigan amalni tanlang"
+
+#: school/unfold_strings.py:42
+msgid "Run"
+msgstr "Bajarish"
+
+#: school/unfold_strings.py:43
+msgid "Select all rows"
+msgstr "Barcha qatorlarni tanlash"
+
+#: school/unfold_strings.py:44 school/unfold_strings.py:87
+msgid "Clear selection"
+msgstr "Tanlovni bekor qilish"
+
+#: school/unfold_strings.py:45
+msgid "Click here to select the objects across all pages"
+msgstr "Barcha sahifalardagi yozuvlarni tanlash"
+
+#: school/unfold_strings.py:46
+msgid "More actions"
+msgstr "Boshqa amallar"
+
+#: school/unfold_strings.py:47
+msgid "Show counts"
+msgstr "Sonini ko‘rsatish"
+
+#: school/unfold_strings.py:48
+msgid "Hide counts"
+msgstr "Sonini yashirish"
+
+#: school/unfold_strings.py:49
+msgid "Filter navigation items"
+msgstr "Menyu bo‘yicha qidiruv"
+
+#: school/unfold_strings.py:50
+msgid "Loading more results..."
+msgstr "Yuklanmoqda..."
+
+#: school/unfold_strings.py:51
+msgid "Select value"
+msgstr "Qiymatni tanlang"
+
+#: school/unfold_strings.py:52
+msgid "Collapse"
+msgstr "Yig‘ish"
+
+#: school/unfold_strings.py:53
+msgid "Expand row"
+msgstr "Yoyish"
+
+#: school/unfold_strings.py:54
+msgid "Go back"
+msgstr "Orqaga"
+
+#: school/unfold_strings.py:55 school/unfold_strings.py:100
+msgid "Save and view"
+msgstr "Saqlash va ko‘rish"
+
+#: school/unfold_strings.py:56
+msgid "This item will be deleted."
+msgstr "Bu yozuv o‘chiriladi."
+
+#: school/unfold_strings.py:57 school/unfold_strings.py:91
+msgid "No, take me back"
+msgstr "Yo‘q, orqaga"
+
+#: school/unfold_strings.py:58 school/unfold_strings.py:90
+msgid "Yes, I’m sure"
+msgstr "Ha, o‘chirish"
+
+#: school/unfold_strings.py:59
+msgid "Date from"
+msgstr "Sanadan"
+
+#: school/unfold_strings.py:60
+msgid "Date to"
+msgstr "Sanagacha"
+
+#: school/unfold_strings.py:61
+msgid "Not enough data."
+msgstr "Ma’lumot yetarli emas."
+
+#: school/unfold_strings.py:62
+msgid "No data"
+msgstr "Ma’lumot yo‘q"
+
+#: school/unfold_strings.py:63
+msgid "Recent actions"
+msgstr "So‘nggi amallar"
+
+#: school/unfold_strings.py:64
+msgid "Toggle sorting"
+msgstr "Saralash"
+
+#: school/unfold_strings.py:65
+msgid "Remove from sorting"
+msgstr "Saralashni olib tashlash"
+
+#: school/unfold_strings.py:66
+msgid "Manage user"
+msgstr "Foydalanuvchini boshqarish"
+
+#: school/unfold_strings.py:67
+msgid "Manage group"
+msgstr "Guruhni boshqarish"
+
+#: school/unfold_strings.py:68
+msgid "General"
+msgstr "Asosiy"
+
+#: school/unfold_strings.py:69
+msgid "User permissions"
+msgstr "Foydalanuvchi huquqlari"
+
+#: school/unfold_strings.py:70
+msgid "Group permissions"
+msgstr "Guruh huquqlari"
+
+#: school/unfold_strings.py:71
+msgid "You have been successfully logged out from the administration"
+msgstr "Siz boshqaruv panelidan chiqdingiz"
+
+#: school/unfold_strings.py:72
+#, python-brace-format
+msgid "The {name} “{obj}” was added successfully."
+msgstr "{name} «{obj}» muvaffaqiyatli qo‘shildi."
+
+#: school/unfold_strings.py:73
+msgid "You may edit it again below."
+msgstr "Quyida uni yana tahrirlashingiz mumkin."
+
+#: school/unfold_strings.py:74
+#, python-brace-format
+msgid ""
+"The {name} “{obj}” was added successfully. You may add another {name} below."
+msgstr ""
+"{name} «{obj}» muvaffaqiyatli qo‘shildi. Quyida yana bitta qo‘shishingiz "
+"mumkin."
+
+#: school/unfold_strings.py:75
+#, python-brace-format
+msgid ""
+"The {name} “{obj}” was changed successfully. You may edit it again below."
+msgstr ""
+"{name} «{obj}» muvaffaqiyatli o‘zgartirildi. Quyida uni yana tahrirlashingiz"
+" mumkin."
+
+#: school/unfold_strings.py:76
+#, python-brace-format
+msgid ""
+"The {name} “{obj}” was added successfully. You may edit it again below."
+msgstr ""
+"{name} «{obj}» muvaffaqiyatli qo‘shildi. Quyida uni yana tahrirlashingiz "
+"mumkin."
+
+#: school/unfold_strings.py:77
+#, python-brace-format
+msgid ""
+"The {name} “{obj}” was changed successfully. You may add another {name} "
+"below."
+msgstr ""
+"{name} «{obj}» muvaffaqiyatli o‘zgartirildi. Quyida yana bitta qo‘shishingiz"
+" mumkin."
+
+#: school/unfold_strings.py:78
+msgid ""
+"Items must be selected in order to perform actions on them. No items have "
+"been changed."
+msgstr "Amalni bajarish uchun yozuvlarni tanlang. Hech narsa o‘zgartirilmadi."
+
+#: school/unfold_strings.py:79
+msgid "No action selected."
+msgstr "Amal tanlanmadi."
+
+#: school/unfold_strings.py:80
+#, python-format
+msgid "%(total_count)s selected"
+msgstr "%(total_count)s ta tanlandi"
+
+#: school/unfold_strings.py:81
+#, python-format
+msgid "0 of %(cnt)s selected"
+msgstr "%(cnt)s tadan 0 ta tanlandi"
+
+#: school/unfold_strings.py:82
+#| msgid "Administrators"
+msgid "Site administration"
+msgstr "Saytni boshqarish"
+
+#: school/unfold_strings.py:84
+msgid "Page not found"
+msgstr "Sahifa topilmadi"
+
+#: school/unfold_strings.py:86
+msgid "Go"
+msgstr "Bajarish"
+
+#: school/unfold_strings.py:88
+msgid "Please correct the error below."
+msgstr "Iltimos, quyidagi xatoni tuzating."
+
+#: school/unfold_strings.py:89
+msgid "History"
+msgstr "Tarix"
+
+#: school/unfold_strings.py:92
+#, python-format
+msgid ""
+"Are you sure you want to delete the %(object_name)s \"%(escaped_object)s\"? "
+"All of the following related items will be deleted:"
+msgstr ""
+"%(object_name)s «%(escaped_object)s» ni o‘chirmoqchimisiz? Unga bog‘liq "
+"quyidagi yozuvlar ham o‘chiriladi:"
+
+#: school/unfold_strings.py:93
+#, python-format
+msgid ""
+"Are you sure you want to delete the selected %(objects_name)s? All of the "
+"following objects and their related items will be deleted:"
+msgstr ""
+"Tanlangan %(objects_name)s ni o‘chirmoqchimisiz? Quyidagi yozuvlar va ularga"
+" bog‘liq ma’lumotlar o‘chiriladi:"
+
+#: school/unfold_strings.py:94
+msgid "Delete multiple objects"
+msgstr "Bir nechta yozuvni o‘chirish"
+
+#: school/unfold_strings.py:95
+#| msgid "Subject"
+msgid "Objects"
+msgstr "Yozuvlar"
+
+#: school/unfold_strings.py:96
+msgid "Show all"
+msgstr "Hammasini ko‘rsatish"
+
+#: school/unfold_strings.py:97
+#| msgid "Save and view"
+msgid "Save as new"
+msgstr "Yangi sifatida saqlash"
+
+#: school/unfold_strings.py:98
+#| msgid "Save and view"
+msgid "Save and add another"
+msgstr "Saqlash va yana qo‘shish"
+
+#: school/unfold_strings.py:99
+msgid "Save and continue editing"
+msgstr "Saqlash va tahrirlashni davom ettirish"
+
+#: school/unfold_strings.py:101
+msgid "Close"
+msgstr "Yopish"
+
+#: school/unfold_strings.py:103
+msgid "Password change"
+msgstr "Parolni o‘zgartirish"
+
+#: school/unfold_strings.py:104
+msgid "Your password was changed."
+msgstr "Parolingiz o‘zgartirildi."
+
+#: school/unfold_strings.py:105
+#| msgid "Change password"
+msgid "Change my password"
+msgstr "Parolimni o‘zgartirish"
+
+#: school/unfold_strings.py:106
+#| msgid "Change password"
+msgid "New password:"
+msgstr "Yangi parol:"
+
+#: school/unfold_strings.py:107
+#| msgid "Change password"
+msgid "Confirm password:"
+msgstr "Parolni tasdiqlang:"
+
+#: school/unfold_strings.py:108
+#, python-format
+#| msgid "Select a stage"
+msgid "Select %s to change"
+msgstr "O‘zgartirish uchun %s ni tanlang"
+
+#: school/unfold_strings.py:109
+#| msgid "Date to"
+msgid "Date/time"
+msgstr "Sana/vaqt"
+
+#: school/unfold_strings.py:110
+msgid "User"
+msgstr "Foydalanuvchi"
+
+#: school/unfold_strings.py:111
+#| msgid "caption"
+msgid "Action"
+msgstr "Amal"
+
+#: school/unfold_strings.py:112
+#| msgid "added"
+msgid "Added:"
+msgstr "Qo‘shildi:"
+
+#: school/unfold_strings.py:113
+#| msgid "Change password"
+msgid "Changed:"
+msgstr "O‘zgartirildi:"
+
+#: school/unfold_strings.py:114
+msgid "Deleted:"
+msgstr "O‘chirildi:"
 
 #: school/urls.py:8
 msgid "about/"
@@ -666,6 +1213,27 @@ msgstr "maxfiylik/"
 msgid "Thank you! Your enquiry has been received. We will call you back soon."
 msgstr "Rahmat! Arizangiz qabul qilindi. Tez orada sizga qo‘ng‘iroq qilamiz."
 
+#: templates/admin/index.html:4
+msgid "Django site admin"
+msgstr ""
+
+#: templates/admin/index.html:13
+#, python-format
+msgid "Hello, %(name)s!"
+msgstr "Assalomu alaykum, %(name)s!"
+
+#: templates/admin/index.html:14
+msgid ""
+"What would you like to do? The most common actions are below, everything "
+"else is in the menu on the left."
+msgstr ""
+"Nima qilmoqchisiz? Ko‘p ishlatiladigan amallar quyida, qolganlari chap "
+"menyuda."
+
+#: templates/admin/index.html:27
+msgid "Quick actions"
+msgstr "Tezkor amallar"
+
 #: templates/base.html:17 templates/base.html:24
 msgid "Wisdom School — private school in Tashkent"
 msgstr "Wisdom School — Toshkentdagi xususiy maktab"
@@ -689,11 +1257,6 @@ msgstr "Asosiy qismga o‘tish"
 #: templates/base.html:67 templates/base.html:97
 msgid "Language"
 msgstr "Til"
-
-#: templates/base.html:76 templates/school/partials/page_head.html:3
-#: templates/school/student_detail.html:9
-msgid "Home"
-msgstr "Bosh sahifa"
 
 #: templates/base.html:78
 msgid "Private school · Tashkent"
@@ -726,20 +1289,15 @@ msgstr ""
 msgid "Sections"
 msgstr "Bo‘limlar"
 
-#: templates/base.html:124 templates/school/home.html:141
-#: templates/school/news_detail.html:9 templates/school/news_list.html:2
-msgid "News"
-msgstr "Yangiliklar"
-
-#: templates/base.html:129
+#: templates/base.html:130
 msgid "Get in touch"
 msgstr "Biz bilan bog‘laning"
 
-#: templates/base.html:138
+#: templates/base.html:139
 msgid "All rights reserved."
 msgstr "Barcha huquqlar himoyalangan."
 
-#: templates/base.html:139 templates/school/home.html:206
+#: templates/base.html:140 templates/school/home.html:206
 #: templates/school/privacy.html:2 templates/school/privacy.html:4
 msgid "Privacy policy"
 msgstr "Maxfiylik siyosati"
@@ -1172,7 +1730,6 @@ msgid "Sports results"
 msgstr "Sport natijalari"
 
 #: templates/school/student_detail.html:33
-#| msgid "Path to university"
 msgid "Planned universities"
 msgstr "Rejalashtirilgan universitetlar"
 
@@ -1190,22 +1747,15 @@ msgid "Planned"
 msgstr "Rejada"
 
 #: templates/school/student_detail.html:48
-#| msgid "grades"
 msgid "All graduates"
 msgstr "Barcha bitiruvchilar"
 
 #: templates/school/student_detail.html:48
 #: templates/school/student_list.html:11
-#| msgid "All news"
 msgid "All students"
 msgstr "Barcha o‘quvchilar"
 
-#: templates/school/student_list.html:2 templates/school/student_list.html:6
-msgid "Student cards"
-msgstr "O‘quvchi kartalari"
-
 #: templates/school/student_list.html:6
-#| msgid "grades"
 msgid "Our graduates"
 msgstr "Bitiruvchilarimiz"
 
@@ -1231,3 +1781,7 @@ msgstr "Sinflar"
 #: templates/school/student_list.html:28
 msgid "No student cards here yet."
 msgstr "Bu yerda hozircha o‘quvchi kartalari yo‘q."
+
+#: templates/unfold/helpers/userlinks.html:8
+msgid "Admin language"
+msgstr "Admin panel tili"

@@ -1,10 +1,19 @@
 import csv
 
+from django.conf import settings
 from django.contrib import admin
 from django.http import HttpResponse
 from django.utils.html import format_html
+from django.utils.translation import get_language
 from django.utils.translation import gettext_lazy as _
-from modeltranslation.admin import TabbedTranslationAdmin, TranslationStackedInline
+from django.contrib.auth.admin import GroupAdmin as BaseGroupAdmin
+from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
+from django.contrib.auth.models import Group, User
+from modeltranslation.admin import TabbedTranslationAdmin as BaseTabbedTranslationAdmin
+from modeltranslation.admin import TranslationStackedInline as BaseTranslationStackedInline
+from modeltranslation.translator import NotRegistered, translator
+from unfold.admin import ModelAdmin, StackedInline
+from unfold.forms import AdminPasswordChangeForm, UserChangeForm, UserCreationForm
 
 from .models import (
     FAQ,
@@ -22,9 +31,82 @@ from .models import (
     Teacher,
 )
 
+LANGS = [code for code, _name in settings.LANGUAGES]
+DEFAULT_LANG = settings.MODELTRANSLATION_DEFAULT_LANGUAGE
+
+
+def any_language_form(form_class, model):
+    """Let a required translated field be filled in any one language.
+
+    modeltranslation requires the default (Uzbek) variant. Here it is enough to
+    fill one language; an empty Uzbek value is copied from the filled one, and
+    the site falls back to the filled language for the others.
+    """
+    try:
+        names = list(translator.get_options_for_model(model).fields)
+    except NotRegistered:
+        return form_class
+    required = [n for n in names
+                if any(getattr(form_class.base_fields.get(f"{n}_{lang}"), "required", False) for lang in LANGS)]
+    if not required:
+        return form_class
+
+    class AnyLanguageForm(form_class):
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, **kwargs)
+            for name in required:
+                for lang in LANGS:
+                    if f"{name}_{lang}" in self.fields:
+                        self.fields[f"{name}_{lang}"].required = False
+
+        def clean(self):
+            data = super().clean()
+            for name in required:
+                values = {lang: str(data.get(f"{name}_{lang}") or "").strip() for lang in LANGS}
+                filled = [v for v in values.values() if v]
+                if not filled:
+                    lang = (get_language() or DEFAULT_LANG)[:2]
+                    field = f"{name}_{lang}" if f"{name}_{lang}" in self.fields else f"{name}_{DEFAULT_LANG}"
+                    self.add_error(field, _("Fill in this field at least in one language."))
+                elif not values[DEFAULT_LANG]:
+                    data[f"{name}_{DEFAULT_LANG}"] = filled[0]
+            return data
+
+    AnyLanguageForm.__name__ = form_class.__name__
+    return AnyLanguageForm
+
+
+class TabbedTranslationAdmin(BaseTabbedTranslationAdmin):
+    def get_form(self, request, obj=None, **kwargs):
+        return any_language_form(super().get_form(request, obj, **kwargs), self.model)
+
+
+class TranslationStackedInline(BaseTranslationStackedInline):
+    def get_formset(self, request, obj=None, **kwargs):
+        formset = super().get_formset(request, obj, **kwargs)
+        formset.form = any_language_form(formset.form, self.model)
+        return formset
+
+
+admin.site.unregister(User)
+admin.site.unregister(Group)
+
+
+@admin.register(User)
+class UserAdmin(BaseUserAdmin, ModelAdmin):
+    form = UserChangeForm
+    add_form = UserCreationForm
+    change_password_form = AdminPasswordChangeForm
+
+
+@admin.register(Group)
+class GroupAdmin(BaseGroupAdmin, ModelAdmin):
+    pass
+
+
 admin.site.site_header = _("Wisdom School — site management")
 admin.site.site_title = _("Wisdom School")
-admin.site.index_title = _("Site content and enquiries")
+admin.site.index_title = _("Home")
 
 
 def thumb(image, size=60):
@@ -34,7 +116,7 @@ def thumb(image, size=60):
 
 
 @admin.register(SiteSettings)
-class SiteSettingsAdmin(TabbedTranslationAdmin):
+class SiteSettingsAdmin(ModelAdmin, TabbedTranslationAdmin):
     fieldsets = (
         (_("Contacts"), {"fields": ("phone", "phone_secondary", "email", "address", "working_hours", "map_url")}),
         (_("Social networks"), {"fields": ("instagram", "telegram", "facebook", "youtube")}),
@@ -49,13 +131,13 @@ class SiteSettingsAdmin(TabbedTranslationAdmin):
 
 
 @admin.register(LearningStage)
-class LearningStageAdmin(TabbedTranslationAdmin):
+class LearningStageAdmin(ModelAdmin, TabbedTranslationAdmin):
     list_display = ("title", "tagline", "order", "is_active")
     list_editable = ("order", "is_active")
 
 
 @admin.register(Teacher)
-class TeacherAdmin(TabbedTranslationAdmin):
+class TeacherAdmin(ModelAdmin, TabbedTranslationAdmin):
     list_display = ("preview", "name", "subject", "order", "is_active")
     list_display_links = ("preview", "name")
     list_editable = ("order", "is_active")
@@ -67,14 +149,14 @@ class TeacherAdmin(TabbedTranslationAdmin):
 
 
 @admin.register(NewsCategory)
-class NewsCategoryAdmin(TabbedTranslationAdmin):
+class NewsCategoryAdmin(ModelAdmin, TabbedTranslationAdmin):
     list_display = ("name", "slug", "order")
     list_editable = ("order",)
     prepopulated_fields = {"slug": ("name_en",)}
 
 
 @admin.register(NewsPost)
-class NewsPostAdmin(TabbedTranslationAdmin):
+class NewsPostAdmin(ModelAdmin, TabbedTranslationAdmin):
     list_display = ("preview", "title", "category", "published_at", "is_published", "is_featured")
     list_display_links = ("preview", "title")
     list_filter = ("is_published", "is_featured", "category")
@@ -89,7 +171,7 @@ class NewsPostAdmin(TabbedTranslationAdmin):
 
 
 @admin.register(GalleryImage)
-class GalleryImageAdmin(TabbedTranslationAdmin):
+class GalleryImageAdmin(ModelAdmin, TabbedTranslationAdmin):
     list_display = ("preview", "caption", "order", "is_published")
     list_display_links = ("preview", "caption")
     list_editable = ("order", "is_published")
@@ -100,31 +182,31 @@ class GalleryImageAdmin(TabbedTranslationAdmin):
 
 
 @admin.register(FAQ)
-class FAQAdmin(TabbedTranslationAdmin):
+class FAQAdmin(ModelAdmin, TabbedTranslationAdmin):
     list_display = ("question", "order", "is_active")
     list_editable = ("order", "is_active")
 
 
-class StudentResultInline(TranslationStackedInline):
+class StudentResultInline(StackedInline, TranslationStackedInline):
     model = StudentResult
     extra = 0
-    fields = (("kind", "date", "order"), "title", "result", "image")
+    fields = (("kind", "date"), "title", "result", "image")
 
 
-class StudentUniversityInline(TranslationStackedInline):
+class StudentUniversityInline(StackedInline, TranslationStackedInline):
     model = StudentUniversity
     extra = 0
-    fields = (("name", "order"), "country")
+    fields = ("name", "country")
 
 
-class StudentExamInline(TranslationStackedInline):
+class StudentExamInline(StackedInline, TranslationStackedInline):
     model = StudentExam
     extra = 0
-    fields = (("exam", "date", "score"), "other_name", "plan")
+    fields = (("exam", "date"), "other_name", "plan", "score")
 
 
 @admin.register(Student)
-class StudentAdmin(TabbedTranslationAdmin):
+class StudentAdmin(ModelAdmin, TabbedTranslationAdmin):
     list_display = ("preview", "full_name", "grade", "is_graduate", "graduation_year", "is_public", "updated_at")
     list_display_links = ("preview", "full_name")
     list_editable = ("is_public",)
@@ -176,7 +258,7 @@ def mark_in_progress(modeladmin, request, queryset):
 
 
 @admin.register(AdmissionEnquiry)
-class AdmissionEnquiryAdmin(admin.ModelAdmin):
+class AdmissionEnquiryAdmin(ModelAdmin):
     list_display = ("parent_name", "phone", "email", "stage", "next_step", "status", "created_at")
     list_filter = ("status", "stage", "next_step", "created_at")
     list_editable = ("status",)
@@ -192,7 +274,7 @@ class AdmissionEnquiryAdmin(admin.ModelAdmin):
 
 
 @admin.register(ContactMessage)
-class ContactMessageAdmin(admin.ModelAdmin):
+class ContactMessageAdmin(ModelAdmin):
     list_display = ("name", "email", "subject", "status", "created_at")
     list_filter = ("status", "subject", "created_at")
     list_editable = ("status",)

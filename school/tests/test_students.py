@@ -62,4 +62,40 @@ class StudentCardsTest(TestCase):
         self.assertEqual(self.client.get(reverse("admin:school_student_add")).status_code, 200)
         self.assertEqual(self.client.get(reverse("admin:school_student_change", args=[self.aziza.pk])).status_code, 200)
         response = self.client.get(reverse("admin:school_student_changelist"), {"grade": "11-A"})
-        self.assertContains(response, "Karimova")
+        self.assertContains(response, "Азиза Каримова")
+
+
+class AdminUsabilityTest(TestCase):
+    def setUp(self):
+        self.admin = get_user_model().objects.create_superuser("boss", "b@example.com", "pw")
+        self.client.force_login(self.admin)
+
+    def test_admin_opens_in_russian_and_switches_language(self):
+        response = self.client.get(reverse("admin:index"))
+        self.assertContains(response, "Быстрые действия")
+        self.client.post(reverse("set_language"), {"language": "uz", "next": "/admin/"})
+        response = self.client.get(reverse("admin:index"))
+        self.assertContains(response, "Tezkor amallar")
+
+    def test_student_can_be_added_with_russian_name_only(self):
+        data = {
+            "full_name_ru": "Новый Ученик", "grade": "8-A", "order": 0, "is_public": "on",
+            "results-TOTAL_FORMS": 1, "results-INITIAL_FORMS": 0,
+            "results-0-kind": "sport", "results-0-title_ru": "Плавание", "results-0-result_ru": "2 место",
+            "universities-TOTAL_FORMS": 0, "universities-INITIAL_FORMS": 0,
+            "exams-TOTAL_FORMS": 0, "exams-INITIAL_FORMS": 0,
+        }
+        response = self.client.post(reverse("admin:school_student_add"), data)
+        self.assertEqual(response.status_code, 302, response.content.decode()[:3000])
+        student = Student.objects.get(full_name_ru="Новый Ученик")
+        self.assertEqual(student.full_name_uz, "Новый Ученик")
+        self.assertEqual(student.results.get().title_uz, "Плавание")
+
+    def test_name_required_in_some_language(self):
+        data = {"grade": "8-A", "order": 0,
+                "results-TOTAL_FORMS": 0, "results-INITIAL_FORMS": 0,
+                "universities-TOTAL_FORMS": 0, "universities-INITIAL_FORMS": 0,
+                "exams-TOTAL_FORMS": 0, "exams-INITIAL_FORMS": 0}
+        response = self.client.post(reverse("admin:school_student_add"), data)
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "хотя бы на одном языке")

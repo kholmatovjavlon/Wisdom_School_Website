@@ -1,0 +1,23 @@
+{% load i18n static unfold %}{% get_current_language as LANGUAGE_CODE %}{% get_available_languages as LANGUAGES %}
+
+<div class="flex flex-row gap-4 items-center ml-auto">
+    {% if environment %}
+        {% include "unfold/helpers/label.html" with text=environment.0 type=environment.1 %}
+    {% endif %}
+
+    <nav class="ws-ui-lang" aria-label="{% translate 'Admin language' %}" title="{% translate 'Admin language' %}">
+        {% for code, name in LANGUAGES %}
+        <form action="{% url 'set_language' %}" method="post">{% csrf_token %}
+            <input name="next" type="hidden" value="{{ request.get_full_path }}">
+            <input name="language" type="hidden" value="{{ code }}">
+            <button type="submit"{% if code == LANGUAGE_CODE %} aria-current="true"{% endif %}>{{ code|upper }}</button>
+        </form>
+        {% endfor %}
+    </nav>
+
+    {% action_list %}
+
+    {% if nav_global_side %}
+        {{ nav_global_side }}
+    {% endif %}
+</div>

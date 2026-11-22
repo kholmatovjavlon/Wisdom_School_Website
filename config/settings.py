@@ -6,6 +6,8 @@ All environment-specific values are read from environment variables or a
 import os
 from pathlib import Path
 
+from django.templatetags.static import static
+from django.urls import reverse_lazy
 from django.utils.translation import gettext_lazy as _
 from dotenv import load_dotenv
 
@@ -33,6 +35,7 @@ ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1")
 CSRF_TRUSTED_ORIGINS = env_list("DJANGO_CSRF_TRUSTED_ORIGINS", "")
 
 INSTALLED_APPS = [
+    "unfold",  # admin theme, must come before django.contrib.admin
     "modeltranslation",  # must come before django.contrib.admin
     "django.contrib.admin",
     "django.contrib.auth",
@@ -49,6 +52,7 @@ MIDDLEWARE = [
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.locale.LocaleMiddleware",
+    "school.middleware.AdminLanguageMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
@@ -178,3 +182,85 @@ LOGGING = {
     "handlers": {"console": {"class": "logging.StreamHandler"}},
     "root": {"handlers": ["console"], "level": os.environ.get("DJANGO_LOG_LEVEL", "WARNING")},
 }
+
+# --- Admin (django-unfold theme) ------------------------------------------
+# Language the admin opens in until the user picks another one in its header.
+ADMIN_DEFAULT_LANGUAGE = "ru"
+
+
+def _admin_link(title, icon, model):
+    app, name = model.split(".")
+    return {"title": title, "icon": icon, "link": reverse_lazy(f"admin:{app}_{name}_changelist")}
+
+
+UNFOLD = {
+    "SITE_TITLE": "Wisdom School",
+    "SITE_HEADER": "Wisdom School",
+    "SITE_SUBHEADER": _("Site management"),
+    "SITE_URL": "/",
+    "SITE_SYMBOL": "school",
+    "SITE_ICON": lambda request: static("img/crest.png"),
+    "SITE_FAVICONS": [{"rel": "icon", "sizes": "64x64", "type": "image/png",
+                       "href": lambda request: static("img/favicon.png")}],
+    "SHOW_LANGUAGES": True,
+    "DASHBOARD_CALLBACK": "school.dashboard.dashboard_callback",
+    "SHOW_HISTORY": True,
+    "SHOW_VIEW_ON_SITE": True,
+    "STYLES": [lambda request: static("css/admin.css")],
+    "SCRIPTS": [lambda request: static("js/admin.js")],
+    "COLORS": {
+        "base": {
+            "50": "#fbf8f3", "100": "#f5efe6", "200": "#e9dfd1", "300": "#d6c7b4", "400": "#a8968a",
+            "500": "#7d6b64", "600": "#5f4f4a", "700": "#4a3c38", "800": "#33282a", "900": "#241b1c",
+            "950": "#170f10",
+        },
+        "primary": {
+            "50": "#fbf3f3", "100": "#f6e4e4", "200": "#eecaca", "300": "#e0a3a4", "400": "#cc7072",
+            "500": "#b4494c", "600": "#9a3236", "700": "#7a1f24", "800": "#66191e", "900": "#551a1d",
+            "950": "#2f0a0c",
+        },
+    },
+    "SIDEBAR": {
+        "show_search": True,
+        "show_all_applications": False,
+        "navigation": [
+            {
+                "title": _("Requests"),
+                "separator": True,
+                "items": [
+                    _admin_link(_("Admissions enquiries"), "assignment_ind", "school.admissionenquiry"),
+                    _admin_link(_("Contact messages"), "mail", "school.contactmessage"),
+                ],
+            },
+            {
+                "title": _("Students"),
+                "separator": True,
+                "items": [
+                    _admin_link(_("Student cards"), "badge", "school.student"),
+                ],
+            },
+            {
+                "title": _("Site content"),
+                "separator": True,
+                "items": [
+                    _admin_link(_("News"), "newspaper", "school.newspost"),
+                    _admin_link(_("News categories"), "label", "school.newscategory"),
+                    _admin_link(_("Teachers"), "co_present", "school.teacher"),
+                    _admin_link(_("Learning stages"), "stairs", "school.learningstage"),
+                    _admin_link(_("Gallery"), "photo_library", "school.galleryimage"),
+                    _admin_link(_("FAQ"), "quiz", "school.faq"),
+                ],
+            },
+            {
+                "title": _("Settings"),
+                "separator": True,
+                "items": [
+                    _admin_link(_("Contacts and social networks"), "settings", "school.sitesettings"),
+                    _admin_link(_("Administrators"), "manage_accounts", "auth.user"),
+                    _admin_link(_("Groups and permissions"), "group", "auth.group"),
+                ],
+            },
+        ],
+    },
+}
+LOGIN_REDIRECT_URL = "/admin/"
