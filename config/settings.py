@@ -188,9 +188,10 @@ LOGGING = {
 ADMIN_DEFAULT_LANGUAGE = "ru"
 
 
-def _admin_link(title, icon, model):
+def _admin_link(title, icon, model, permission=None):
     app, name = model.split(".")
-    return {"title": title, "icon": icon, "link": reverse_lazy(f"admin:{app}_{name}_changelist")}
+    return {"title": title, "icon": icon, "link": reverse_lazy(f"admin:{app}_{name}_changelist"),
+            "permission": permission or f"school.permissions.view_{name}"}
 
 
 UNFOLD = {
@@ -256,8 +257,8 @@ UNFOLD = {
                 "separator": True,
                 "items": [
                     _admin_link(_("Contacts and social networks"), "settings", "school.sitesettings"),
-                    _admin_link(_("Administrators"), "manage_accounts", "auth.user"),
-                    _admin_link(_("Groups and permissions"), "group", "auth.group"),
+                    _admin_link(_("Staff and access"), "manage_accounts", "school.staff",
+                                "school.permissions.is_admin"),
                 ],
             },
         ],

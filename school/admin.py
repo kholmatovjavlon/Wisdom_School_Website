@@ -6,15 +6,13 @@ from django.http import HttpResponse
 from django.utils.html import format_html
 from django.utils.translation import get_language
 from django.utils.translation import gettext_lazy as _
-from django.contrib.auth.admin import GroupAdmin as BaseGroupAdmin
-from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from django.contrib.auth.models import Group, User
 from modeltranslation.admin import TabbedTranslationAdmin as BaseTabbedTranslationAdmin
 from modeltranslation.admin import TranslationStackedInline as BaseTranslationStackedInline
 from modeltranslation.translator import NotRegistered, translator
 from unfold.admin import ModelAdmin, StackedInline
-from unfold.forms import AdminPasswordChangeForm, UserChangeForm, UserCreationForm
 
+from .staff_admin import StaffAdmin  # noqa: F401  (registers the Staff admin)
 from .models import (
     FAQ,
     AdmissionEnquiry,
@@ -24,6 +22,7 @@ from .models import (
     NewsCategory,
     NewsPost,
     SiteSettings,
+    Staff,
     Student,
     StudentExam,
     StudentResult,
@@ -90,18 +89,6 @@ class TranslationStackedInline(BaseTranslationStackedInline):
 
 admin.site.unregister(User)
 admin.site.unregister(Group)
-
-
-@admin.register(User)
-class UserAdmin(BaseUserAdmin, ModelAdmin):
-    form = UserChangeForm
-    add_form = UserCreationForm
-    change_password_form = AdminPasswordChangeForm
-
-
-@admin.register(Group)
-class GroupAdmin(BaseGroupAdmin, ModelAdmin):
-    pass
 
 
 admin.site.site_header = _("Wisdom School — site management")

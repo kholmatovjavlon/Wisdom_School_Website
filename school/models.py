@@ -1,3 +1,4 @@
+from django.contrib.auth.models import User
 from django.db import models
 from django.urls import reverse
 from django.utils import timezone
@@ -363,3 +364,12 @@ class StudentExam(models.Model):
     @property
     def is_done(self):
         return bool(self.score)
+
+
+class Staff(User):
+    """Admin-site accounts, managed through a simple role-and-sections form."""
+
+    class Meta:
+        proxy = True
+        verbose_name = _("staff member")
+        verbose_name_plural = _("staff")
