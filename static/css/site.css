@@ -433,3 +433,73 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .row-item .link { font-size: 14px; margin-top: 4px; }
 .row-item__side { display: grid; justify-items: end; align-content: start; gap: 6px; color: var(--muted); font-size: 14px; white-space: nowrap; text-align: right; }
 .pill-soft { display: inline-flex; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); font-size: 12px; font-weight: 600; color: var(--muted); }
+
+/* Classes grid */
+.class-grid { display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 768px) { .class-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
+@media (min-width: 1100px) { .class-grid { grid-template-columns: repeat(4, 1fr); gap: 24px; } }
+.class-card { position: relative; display: grid; gap: 4px; padding: 20px; min-height: 180px; align-content: start; background: var(--surface); border: 1px solid var(--border); border-radius: 24px; overflow: hidden; transition: border-color .2s, box-shadow .2s, transform .2s; }
+.class-card::after { content: ""; position: absolute; right: -40px; top: -40px; width: 120px; height: 120px; border-radius: 50%; background: var(--accent-soft); opacity: .7; }
+.class-card:hover { border-color: var(--accent); box-shadow: var(--shadow); transform: translateY(-3px); }
+.class-card > * { position: relative; z-index: 1; }
+.class-card__label { color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.class-card__grade { font-family: var(--serif); font-size: clamp(34px, 5vw, 48px); line-height: 1.05; color: var(--primary); }
+.class-card__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: auto; padding-top: 16px; }
+.class-card__count { color: var(--muted); font-size: 14px; font-weight: 500; }
+.class-card__arrow { position: absolute; right: 18px; top: 18px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--surface); color: var(--primary); border: 1px solid var(--border); }
+.class-card--grad { background: var(--band); border-color: transparent; color: var(--on-band); }
+.class-card--grad .class-card__grade { color: var(--accent); font-size: clamp(26px, 3.4vw, 36px); }
+.class-card--grad .class-card__label, .class-card--grad .class-card__count { color: var(--on-band-muted); }
+.class-card--grad::after { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+.class-card--grad .class-card__arrow { background: transparent; color: var(--accent); border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
+:root[data-theme="dark"] .class-card--grad { background: var(--surface-alt); border-color: var(--border); }
+.avatars { display: flex; }
+.avatars .student-photo + .student-photo { margin-left: -10px; }
+.student-photo--xs { width: 32px; height: 32px; border-radius: 50%; box-shadow: 0 0 0 2px var(--surface); }
+.student-photo--xs .student-photo__initials { font-size: 15px; }
+.class-card--grad .student-photo--xs { box-shadow: 0 0 0 2px var(--band); }
+.student-photo--sm { width: 52px; height: 52px; border-radius: 14px; }
+.student-photo--sm .student-photo__initials { font-size: 22px; }
+
+/* Students table */
+.section--tight { padding-top: 40px; }
+.table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 24px; box-shadow: 0 10px 30px rgba(61, 15, 18, .06); }
+.table-wrap:focus-visible { outline: 2px solid var(--accent); }
+.stable { width: 100%; min-width: 980px; border-collapse: separate; border-spacing: 0; font-size: 15px; }
+.stable th, .stable td { padding: 16px 18px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+.stable tbody tr:last-child > * { border-bottom: 0; }
+.stable thead th { position: sticky; top: 0; background: var(--band); color: var(--on-band); font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.stable thead th .icon { width: 16px; height: 16px; margin-right: 8px; color: var(--accent); vertical-align: -3px; }
+.stable thead th:first-child { border-top-left-radius: 23px; }
+.stable thead th:last-child { border-top-right-radius: 23px; }
+.stable__who { position: sticky; left: 0; z-index: 1; width: 280px; min-width: 240px; background: var(--surface); box-shadow: 1px 0 0 var(--border); }
+thead .stable__who { z-index: 2; background: var(--band-deep); }
+.stable tbody tr:nth-child(even) > * { background: color-mix(in srgb, var(--surface-alt) 45%, var(--surface)); }
+.stable tbody tr:hover > * { background: var(--accent-soft); }
+.stable__who a { display: flex; gap: 14px; align-items: center; }
+.stable__who b { display: block; font-family: var(--serif); font-size: 18px; line-height: 1.25; }
+.stable__who small { color: var(--accent-ink); font-size: 13px; font-weight: 600; }
+.stable__who a:hover b { color: var(--primary); }
+.cell-item { display: grid; gap: 4px; justify-items: start; }
+.cell-item + .cell-item { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border); }
+.cell-item b { font-weight: 600; line-height: 1.35; }
+.cell-item small { color: var(--muted); font-size: 13px; }
+.chip--sm { padding: 3px 10px; font-size: 12px; }
+.dash { color: var(--muted); }
+@media (max-width: 767px) {
+  .stable__who { width: 190px; min-width: 190px; }
+  .stable__who b { font-size: 16px; }
+  .stable__who .student-photo--sm { width: 40px; height: 40px; }
+}
+.class-card--grad .class-card__grade { font-size: clamp(20px, 5vw, 32px); overflow-wrap: anywhere; padding-right: 8px; }
+.avatars .student-photo + .student-photo { margin-left: -6px; }
+.table-hint { display: none; margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+@media (max-width: 767px) {
+  .class-card { padding: 16px; min-height: 160px; }
+  .class-card__arrow { right: 12px; top: 12px; width: 32px; height: 32px; }
+  .table-hint { display: block; }
+  .stable__who { width: 150px; min-width: 150px; }
+  .stable__who a { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .stable th, .stable td { padding: 14px 12px; }
+}
+.stable thead th { white-space: normal; }

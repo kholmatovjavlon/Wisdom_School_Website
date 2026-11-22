@@ -1,6 +1,6 @@
 from django.contrib import messages
 from django.core.paginator import Paginator
-from django.http import HttpResponse
+from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils.translation import get_language
@@ -98,26 +98,44 @@ def news_detail(request, slug):
 
 
 def student_list(request):
-    students = Student.public.all()
-    grades = sorted(set(students.filter(is_graduate=False).exclude(grade="").values_list("grade", flat=True)),
-                    key=_grade_key)
-    has_graduates = students.filter(is_graduate=True).exists()
-    graduates = request.GET.get("graduates") == "1"
-    grade = request.GET.get("grade", "")
-    if graduates:
-        listing = students.filter(is_graduate=True).order_by("-graduation_year", "order", "full_name")
-    else:
-        listing = students.filter(is_graduate=False)
-        if grade:
-            listing = listing.filter(grade=grade)
+    # Old filter links (?grade=, ?graduates=1) now have pages of their own.
+    if request.GET.get("graduates") == "1":
+        return redirect("student_graduates", permanent=True)
+    if request.GET.get("grade"):
+        return redirect("student_class", grade=request.GET["grade"], permanent=True)
+
+    current = Student.public.filter(is_graduate=False).exclude(grade="")
+    by_grade = {}
+    for student in current:
+        by_grade.setdefault(student.grade, []).append(student)
+    classes = [{"grade": grade, "count": len(by_grade[grade]), "preview": by_grade[grade][:4]}
+               for grade in sorted(by_grade, key=_grade_key)]
+    graduates = list(Student.public.filter(is_graduate=True).order_by("-graduation_year"))
+    years = sorted({g.graduation_year for g in graduates if g.graduation_year})
     return render(request, "school/student_list.html", {
         "nav": "students",
-        "students": listing.prefetch_related("universities"),
-        "grades": grades,
-        "active_grade": grade,
-        "graduates": graduates,
-        "has_graduates": has_graduates,
+        "classes": classes,
+        "graduates": {"count": len(graduates), "preview": graduates[:4], "years": years} if graduates else None,
     })
+
+
+def _student_table(request, students, **context):
+    students = students.prefetch_related("results", "universities", "exams")
+    return render(request, "school/student_table.html", {"nav": "students", "students": students, **context})
+
+
+def student_class(request, grade):
+    students = Student.public.filter(is_graduate=False, grade=grade)
+    if not students.exists():
+        raise Http404
+    return _student_table(request, students, grade=grade, page_title=_("Class %(grade)s") % {"grade": grade})
+
+
+def student_graduates(request):
+    students = Student.public.filter(is_graduate=True).order_by("-graduation_year", "order", "full_name")
+    if not students.exists():
+        raise Http404
+    return _student_table(request, students, is_graduates=True, page_title=_("Our graduates"))
 
 
 def _grade_key(grade):

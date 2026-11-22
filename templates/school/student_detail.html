@@ -6,7 +6,7 @@
 {% url 'student_list' as list_url %}
 <section class="page-head">
   <div class="container">
-    <nav class="crumbs" aria-label="{% translate 'Breadcrumbs' %}"><a href="{% url 'home' %}">{% translate "Home" %}</a><span aria-hidden="true">/</span><a href="{{ list_url }}{% if student.is_graduate %}?graduates=1{% endif %}">{% if student.is_graduate %}{% translate "Graduates" %}{% else %}{% translate "Students" %}{% endif %}</a></nav>
+    <nav class="crumbs" aria-label="{% translate 'Breadcrumbs' %}"><a href="{% url 'home' %}">{% translate "Home" %}</a><span aria-hidden="true">/</span><a href="{{ list_url }}">{% translate "Students" %}</a>{% if student.is_graduate %}<span aria-hidden="true">/</span><a href="{% url 'student_graduates' %}">{% translate "Graduates" %}</a>{% elif student.grade %}<span aria-hidden="true">/</span><a href="{% url 'student_class' grade=student.grade %}">{{ student.grade }}</a>{% endif %}</nav>
     <div class="profile">
       <span class="student-photo student-photo--lg">{% include "school/partials/student_photo.html" %}</span>
       <div>
@@ -45,6 +45,6 @@
       {% empty %}<p class="empty">{% translate "Not added yet." %}</p>{% endfor %}
     </div>
   </div>
-  <div class="container"><p style="margin-top:32px"><a class="link" href="{{ list_url }}{% if student.is_graduate %}?graduates=1{% endif %}">← {% if student.is_graduate %}{% translate "All graduates" %}{% else %}{% translate "All students" %}{% endif %}</a></p></div>
+  <div class="container"><p style="margin-top:32px">{% if student.is_graduate %}<a class="link" href="{% url 'student_graduates' %}">← {% translate "All graduates" %}</a>{% elif student.grade %}<a class="link" href="{% url 'student_class' grade=student.grade %}">← {% blocktranslate with grade=student.grade %}Class {{ grade }}{% endblocktranslate %}</a>{% else %}<a class="link" href="{{ list_url }}">← {% translate "All classes" %}</a>{% endif %}</p></div>
 </section>
 {% endblock %}

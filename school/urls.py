@@ -15,5 +15,7 @@ urlpatterns = [
     path(_("contact/"), views.contact, name="contact"),
     path(_("students/"), views.student_list, name="student_list"),
     path(_("students/<int:pk>/"), views.student_detail, name="student_detail"),
+    path(_("students/graduates/"), views.student_graduates, name="student_graduates"),
+    path(_("students/class/<str:grade>/"), views.student_class, name="student_class"),
     path(_("privacy/"), views.privacy, name="privacy"),
 ]

@@ -22,24 +22,35 @@ class StudentCardsTest(TestCase):
         cls.grad = Student.objects.create(full_name="Dilshod Rahimov", is_graduate=True, graduation_year=2025,
                                           is_public=True)
 
-    def test_list_shows_only_public_current_students(self):
+    def test_list_shows_class_cards(self):
         with translation.override("ru"):
             response = self.client.get(reverse("student_list"))
-        self.assertContains(response, "Азиза Каримова")
-        self.assertContains(response, "Jasur Toshmatov")
-        self.assertNotContains(response, "Hidden Pupil")
-        self.assertNotContains(response, "Dilshod Rahimov")
-        self.assertContains(response, "Выпускники")
+            self.assertContains(response, reverse("student_class", kwargs={"grade": "11-A"}))
+            self.assertContains(response, reverse("student_class", kwargs={"grade": "10-B"}))
+            self.assertNotContains(response, reverse("student_class", kwargs={"grade": "9-A"}))  # hidden only
+            self.assertContains(response, reverse("student_graduates"))
         self.assertContains(response, 'content="noindex, follow"')
 
-    def test_filter_by_class_and_graduates(self):
-        url = reverse("student_list")
-        response = self.client.get(url, {"grade": "10-B"})
-        self.assertContains(response, "Jasur Toshmatov")
-        self.assertNotContains(response, "Karimova")
-        response = self.client.get(url, {"graduates": "1"})
+    def test_class_table(self):
+        with translation.override("ru"):
+            response = self.client.get(reverse("student_class", kwargs={"grade": "11-A"}))
+        self.assertContains(response, "Азиза Каримова")
+        for text in ("IELTS", "Шахматы", "University of Manchester", "1450+"):
+            self.assertContains(response, text)
+        self.assertNotContains(response, "Jasur Toshmatov")
+        self.assertNotContains(response, "Hidden Pupil")
+
+    def test_graduates_table_and_missing_class(self):
+        response = self.client.get(reverse("student_graduates"))
         self.assertContains(response, "Dilshod Rahimov")
         self.assertNotContains(response, "Jasur Toshmatov")
+        self.assertEqual(self.client.get(reverse("student_class", kwargs={"grade": "9-A"})).status_code, 404)
+
+    def test_old_filter_links_redirect(self):
+        url = reverse("student_list")
+        self.assertRedirects(self.client.get(url, {"grade": "10-B"}),
+                             reverse("student_class", kwargs={"grade": "10-B"}), status_code=301)
+        self.assertRedirects(self.client.get(url, {"graduates": "1"}), reverse("student_graduates"), status_code=301)
 
     def test_detail_page(self):
         with translation.override("ru"):

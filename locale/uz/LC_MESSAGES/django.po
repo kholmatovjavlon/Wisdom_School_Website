@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-22 19:57+0500\n"
+"POT-Creation-Date: 2026-11-22 20:10+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -48,11 +48,11 @@ msgstr "Saytdan xabarlar"
 
 #: config/settings.py:236 school/context_processors.py:20
 #: templates/base.html:125 templates/school/student_detail.html:9
+#: templates/school/student_list.html:2 templates/school/student_table.html:6
 msgid "Students"
 msgstr "O‘quvchilar"
 
 #: config/settings.py:239 school/dashboard.py:15
-#: templates/school/student_list.html:2 templates/school/student_list.html:6
 msgid "Student cards"
 msgstr "O‘quvchi kartalari"
 
@@ -148,7 +148,7 @@ msgid "image"
 msgstr "rasm"
 
 #: school/admin.py:217 templates/school/student_detail.html:15
-#: templates/school/student_list.html:22
+#: templates/school/student_table.html:29
 msgid "Graduate"
 msgstr "Bitiruvchi"
 
@@ -1039,7 +1039,6 @@ msgid "0 of %(cnt)s selected"
 msgstr "%(cnt)s tadan 0 ta tanlandi"
 
 #: school/unfold_strings.py:82
-#| msgid "Administrators"
 msgid "Site administration"
 msgstr "Saytni boshqarish"
 
@@ -1082,7 +1081,6 @@ msgid "Delete multiple objects"
 msgstr "Bir nechta yozuvni o‘chirish"
 
 #: school/unfold_strings.py:95
-#| msgid "Subject"
 msgid "Objects"
 msgstr "Yozuvlar"
 
@@ -1091,12 +1089,10 @@ msgid "Show all"
 msgstr "Hammasini ko‘rsatish"
 
 #: school/unfold_strings.py:97
-#| msgid "Save and view"
 msgid "Save as new"
 msgstr "Yangi sifatida saqlash"
 
 #: school/unfold_strings.py:98
-#| msgid "Save and view"
 msgid "Save and add another"
 msgstr "Saqlash va yana qo‘shish"
 
@@ -1117,28 +1113,23 @@ msgid "Your password was changed."
 msgstr "Parolingiz o‘zgartirildi."
 
 #: school/unfold_strings.py:105
-#| msgid "Change password"
 msgid "Change my password"
 msgstr "Parolimni o‘zgartirish"
 
 #: school/unfold_strings.py:106
-#| msgid "Change password"
 msgid "New password:"
 msgstr "Yangi parol:"
 
 #: school/unfold_strings.py:107
-#| msgid "Change password"
 msgid "Confirm password:"
 msgstr "Parolni tasdiqlang:"
 
 #: school/unfold_strings.py:108
 #, python-format
-#| msgid "Select a stage"
 msgid "Select %s to change"
 msgstr "O‘zgartirish uchun %s ni tanlang"
 
 #: school/unfold_strings.py:109
-#| msgid "Date to"
 msgid "Date/time"
 msgstr "Sana/vaqt"
 
@@ -1147,17 +1138,14 @@ msgid "User"
 msgstr "Foydalanuvchi"
 
 #: school/unfold_strings.py:111
-#| msgid "caption"
 msgid "Action"
 msgstr "Amal"
 
 #: school/unfold_strings.py:112
-#| msgid "added"
 msgid "Added:"
 msgstr "Qo‘shildi:"
 
 #: school/unfold_strings.py:113
-#| msgid "Change password"
 msgid "Changed:"
 msgstr "O‘zgartirildi:"
 
@@ -1206,12 +1194,30 @@ msgid "students/<int:pk>/"
 msgstr "oquvchilar/<int:pk>/"
 
 #: school/urls.py:18
+msgid "students/graduates/"
+msgstr "oquvchilar/bitiruvchilar/"
+
+#: school/urls.py:19
+msgid "students/class/<str:grade>/"
+msgstr "oquvchilar/sinf/<str:grade>/"
+
+#: school/urls.py:20
 msgid "privacy/"
 msgstr "maxfiylik/"
 
 #: school/views.py:69
 msgid "Thank you! Your enquiry has been received. We will call you back soon."
 msgstr "Rahmat! Arizangiz qabul qilindi. Tez orada sizga qo‘ng‘iroq qilamiz."
+
+#: school/views.py:131 templates/school/student_detail.html:16
+#: templates/school/student_detail.html:48
+#, python-format
+msgid "Class %(grade)s"
+msgstr "%(grade)s-sinf"
+
+#: school/views.py:138
+msgid "Our graduates"
+msgstr "Bitiruvchilarimiz"
 
 #: templates/admin/index.html:4
 msgid "Django site admin"
@@ -1700,21 +1706,17 @@ msgstr ""
 "quvvatlaydi. Biror narsa noqulay bo‘lsa, bizga xabar bering."
 
 #: templates/school/student_detail.html:3 templates/school/student_list.html:3
+#: templates/school/student_table.html:3
 msgid "Achievements, certificates and plans of Wisdom School students."
 msgstr "Wisdom School o‘quvchilarining yutuqlari, sertifikatlari va rejalari."
 
-#: templates/school/student_detail.html:9 templates/school/student_list.html:2
-#: templates/school/student_list.html:13
+#: templates/school/student_detail.html:9
+#: templates/school/student_list.html:26
 msgid "Graduates"
 msgstr "Bitiruvchilar"
 
-#: templates/school/student_detail.html:16
-#: templates/school/student_list.html:22
-#, python-format
-msgid "Class %(grade)s"
-msgstr "%(grade)s-sinf"
-
 #: templates/school/student_detail.html:25
+#: templates/school/student_table.html:17
 msgid "Certificates"
 msgstr "Sertifikatlar"
 
@@ -1726,14 +1728,17 @@ msgid "Not added yet."
 msgstr "Hozircha qo‘shilmagan."
 
 #: templates/school/student_detail.html:29
+#: templates/school/student_table.html:18
 msgid "Sports results"
 msgstr "Sport natijalari"
 
 #: templates/school/student_detail.html:33
+#: templates/school/student_table.html:19
 msgid "Planned universities"
 msgstr "Rejalashtirilgan universitetlar"
 
 #: templates/school/student_detail.html:39
+#: templates/school/student_table.html:20
 msgid "Exam plan"
 msgstr "Imtihonlar rejasi"
 
@@ -1751,36 +1756,54 @@ msgid "All graduates"
 msgstr "Barcha bitiruvchilar"
 
 #: templates/school/student_detail.html:48
-#: templates/school/student_list.html:11
-msgid "All students"
-msgstr "Barcha o‘quvchilar"
+#: templates/school/student_table.html:41
+msgid "All classes"
+msgstr "Barcha sinflar"
 
 #: templates/school/student_list.html:6
-msgid "Our graduates"
-msgstr "Bitiruvchilarimiz"
+msgid "Our students"
+msgstr "O‘quvchilarimiz"
 
 #: templates/school/student_list.html:6
+msgid ""
+"Choose a class to see its students: certificates, sports results, exam plans"
+" and the universities they are aiming for."
+msgstr ""
+"O‘quvchilarni ko‘rish uchun sinfni tanlang: sertifikatlar, sport natijalari,"
+" imtihon rejalari va ular intilayotgan universitetlar."
+
+#: templates/school/student_list.html:14
+msgid "Class"
+msgstr "Sinf"
+
+#: templates/school/student_list.html:18 templates/school/student_list.html:29
+#: templates/school/student_table.html:7
+#, python-format
+msgid "Students: %(n)s"
+msgstr "O‘quvchilar: %(n)s"
+
+#: templates/school/student_list.html:35
+msgid "No student cards here yet."
+msgstr "Bu yerda hozircha o‘quvchi kartalari yo‘q."
+
+#: templates/school/student_table.html:7
 msgid ""
 "Where our graduates continue their studies and what they achieved at school."
 msgstr ""
 "Bitiruvchilarimiz qayerda o‘qishni davom ettirmoqda va maktabda nimalarga "
 "erishgan."
 
-#: templates/school/student_list.html:6
-msgid ""
-"Certificates, sports results, exam plans and the universities our students "
-"are aiming for."
-msgstr ""
-"Sertifikatlar, sport natijalari, imtihon rejalari va o‘quvchilarimiz "
-"intilayotgan universitetlar."
+#: templates/school/student_table.html:11
+msgid "Swipe the table sideways to see all columns"
+msgstr "Barcha ustunlarni ko‘rish uchun jadvalni yon tomonga suring"
 
-#: templates/school/student_list.html:10
-msgid "Classes"
-msgstr "Sinflar"
+#: templates/school/student_table.html:16
+msgid "Student"
+msgstr "O‘quvchi"
 
-#: templates/school/student_list.html:28
-msgid "No student cards here yet."
-msgstr "Bu yerda hozircha o‘quvchi kartalari yo‘q."
+#: templates/school/student_table.html:29
+msgid "Open card"
+msgstr "Kartani ochish"
 
 #: templates/unfold/helpers/userlinks.html:8
 msgid "Admin language"

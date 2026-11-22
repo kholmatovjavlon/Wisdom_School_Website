@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-22 19:57+0500\n"
+"POT-Creation-Date: 2026-11-22 20:10+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -48,11 +48,11 @@ msgstr "Сообщения с сайта"
 
 #: config/settings.py:236 school/context_processors.py:20
 #: templates/base.html:125 templates/school/student_detail.html:9
+#: templates/school/student_list.html:2 templates/school/student_table.html:6
 msgid "Students"
 msgstr "Ученики"
 
 #: config/settings.py:239 school/dashboard.py:15
-#: templates/school/student_list.html:2 templates/school/student_list.html:6
 msgid "Student cards"
 msgstr "Карточки учеников"
 
@@ -122,7 +122,7 @@ msgstr "Wisdom School"
 #: templates/school/partials/page_head.html:3
 #: templates/school/student_detail.html:9
 msgid "Home"
-msgstr "Начало"
+msgstr "Главная"
 
 #: school/admin.py:121 school/context_processors.py:15 school/dashboard.py:31
 #: templates/school/home.html:219
@@ -148,7 +148,7 @@ msgid "image"
 msgstr "изображение"
 
 #: school/admin.py:217 templates/school/student_detail.html:15
-#: templates/school/student_list.html:22
+#: templates/school/student_table.html:29
 msgid "Graduate"
 msgstr "Выпускник"
 
@@ -1036,7 +1036,6 @@ msgid "0 of %(cnt)s selected"
 msgstr "Выбрано 0 объектов из %(cnt)s "
 
 #: school/unfold_strings.py:82
-#| msgid "Administrators"
 msgid "Site administration"
 msgstr "Администрирование сайта"
 
@@ -1079,7 +1078,6 @@ msgid "Delete multiple objects"
 msgstr "Удалить несколько объектов"
 
 #: school/unfold_strings.py:95
-#| msgid "Subject"
 msgid "Objects"
 msgstr "Объекты"
 
@@ -1088,12 +1086,10 @@ msgid "Show all"
 msgstr "Показать все"
 
 #: school/unfold_strings.py:97
-#| msgid "Save and view"
 msgid "Save as new"
 msgstr "Сохранить как новый объект"
 
 #: school/unfold_strings.py:98
-#| msgid "Save and view"
 msgid "Save and add another"
 msgstr "Сохранить и добавить другой объект"
 
@@ -1114,28 +1110,23 @@ msgid "Your password was changed."
 msgstr "Ваш пароль был изменен."
 
 #: school/unfold_strings.py:105
-#| msgid "Change password"
 msgid "Change my password"
 msgstr "Изменить мой пароль"
 
 #: school/unfold_strings.py:106
-#| msgid "Change password"
 msgid "New password:"
 msgstr "Новый пароль:"
 
 #: school/unfold_strings.py:107
-#| msgid "Change password"
 msgid "Confirm password:"
 msgstr "Подтвердите пароль:"
 
 #: school/unfold_strings.py:108
 #, python-format
-#| msgid "Select a stage"
 msgid "Select %s to change"
 msgstr "Выберите %s для изменения"
 
 #: school/unfold_strings.py:109
-#| msgid "Date to"
 msgid "Date/time"
 msgstr "Дата и время"
 
@@ -1144,17 +1135,14 @@ msgid "User"
 msgstr "Пользователь"
 
 #: school/unfold_strings.py:111
-#| msgid "caption"
 msgid "Action"
 msgstr "Действие"
 
 #: school/unfold_strings.py:112
-#| msgid "added"
 msgid "Added:"
 msgstr "Создано:"
 
 #: school/unfold_strings.py:113
-#| msgid "Change password"
 msgid "Changed:"
 msgstr "Изменено:"
 
@@ -1203,12 +1191,30 @@ msgid "students/<int:pk>/"
 msgstr "ucheniki/<int:pk>/"
 
 #: school/urls.py:18
+msgid "students/graduates/"
+msgstr "ucheniki/vypuskniki/"
+
+#: school/urls.py:19
+msgid "students/class/<str:grade>/"
+msgstr "ucheniki/klass/<str:grade>/"
+
+#: school/urls.py:20
 msgid "privacy/"
 msgstr "konfidentsialnost/"
 
 #: school/views.py:69
 msgid "Thank you! Your enquiry has been received. We will call you back soon."
 msgstr "Спасибо! Заявка получена. Мы скоро вам перезвоним."
+
+#: school/views.py:131 templates/school/student_detail.html:16
+#: templates/school/student_detail.html:48
+#, python-format
+msgid "Class %(grade)s"
+msgstr "Класс %(grade)s"
+
+#: school/views.py:138
+msgid "Our graduates"
+msgstr "Наши выпускники"
 
 #: templates/admin/index.html:4
 msgid "Django site admin"
@@ -1692,21 +1698,17 @@ msgstr ""
 "дикторы. Если что-то неудобно, пожалуйста, сообщите нам."
 
 #: templates/school/student_detail.html:3 templates/school/student_list.html:3
+#: templates/school/student_table.html:3
 msgid "Achievements, certificates and plans of Wisdom School students."
 msgstr "Достижения, сертификаты и планы учеников Wisdom School."
 
-#: templates/school/student_detail.html:9 templates/school/student_list.html:2
-#: templates/school/student_list.html:13
+#: templates/school/student_detail.html:9
+#: templates/school/student_list.html:26
 msgid "Graduates"
 msgstr "Выпускники"
 
-#: templates/school/student_detail.html:16
-#: templates/school/student_list.html:22
-#, python-format
-msgid "Class %(grade)s"
-msgstr "Класс %(grade)s"
-
 #: templates/school/student_detail.html:25
+#: templates/school/student_table.html:17
 msgid "Certificates"
 msgstr "Сертификаты"
 
@@ -1718,14 +1720,17 @@ msgid "Not added yet."
 msgstr "Пока не добавлено."
 
 #: templates/school/student_detail.html:29
+#: templates/school/student_table.html:18
 msgid "Sports results"
 msgstr "Спортивные результаты"
 
 #: templates/school/student_detail.html:33
+#: templates/school/student_table.html:19
 msgid "Planned universities"
 msgstr "Планируемые университеты"
 
 #: templates/school/student_detail.html:39
+#: templates/school/student_table.html:20
 msgid "Exam plan"
 msgstr "План экзаменов"
 
@@ -1743,34 +1748,52 @@ msgid "All graduates"
 msgstr "Все выпускники"
 
 #: templates/school/student_detail.html:48
-#: templates/school/student_list.html:11
-msgid "All students"
-msgstr "Все ученики"
+#: templates/school/student_table.html:41
+msgid "All classes"
+msgstr "Все классы"
 
 #: templates/school/student_list.html:6
-msgid "Our graduates"
-msgstr "Наши выпускники"
+msgid "Our students"
+msgstr "Наши ученики"
 
 #: templates/school/student_list.html:6
+msgid ""
+"Choose a class to see its students: certificates, sports results, exam plans"
+" and the universities they are aiming for."
+msgstr ""
+"Выберите класс, чтобы увидеть его учеников: сертификаты, спортивные "
+"результаты, планы экзаменов и университеты, в которые они стремятся."
+
+#: templates/school/student_list.html:14
+msgid "Class"
+msgstr "Класс"
+
+#: templates/school/student_list.html:18 templates/school/student_list.html:29
+#: templates/school/student_table.html:7
+#, python-format
+msgid "Students: %(n)s"
+msgstr "Учеников: %(n)s"
+
+#: templates/school/student_list.html:35
+msgid "No student cards here yet."
+msgstr "Здесь пока нет карточек учеников."
+
+#: templates/school/student_table.html:7
 msgid ""
 "Where our graduates continue their studies and what they achieved at school."
 msgstr "Где продолжают учёбу наши выпускники и чего они добились в школе."
 
-#: templates/school/student_list.html:6
-msgid ""
-"Certificates, sports results, exam plans and the universities our students "
-"are aiming for."
-msgstr ""
-"Сертификаты, спортивные результаты, планы экзаменов и университеты, в "
-"которые стремятся наши ученики."
+#: templates/school/student_table.html:11
+msgid "Swipe the table sideways to see all columns"
+msgstr "Листайте таблицу вбок, чтобы увидеть все колонки"
 
-#: templates/school/student_list.html:10
-msgid "Classes"
-msgstr "Классы"
+#: templates/school/student_table.html:16
+msgid "Student"
+msgstr "Ученик"
 
-#: templates/school/student_list.html:28
-msgid "No student cards here yet."
-msgstr "Здесь пока нет карточек учеников."
+#: templates/school/student_table.html:29
+msgid "Open card"
+msgstr "Открыть карточку"
 
 #: templates/unfold/helpers/userlinks.html:8
 msgid "Admin language"
