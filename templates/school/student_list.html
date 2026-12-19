@@ -1,0 +1,38 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Students" %} — Wisdom School{% endblock %}
+{% block description %}{% translate "Achievements, certificates and plans of Wisdom School students." %}{% endblock %}
+{% block head %}<meta name="robots" content="noindex, follow">{% endblock %}
+{% block content %}
+{% translate "Our students" as title %}{% translate "Choose a class to see its students: certificates, sports results, exam plans and the universities they are aiming for." as lead %}
+{% include "school/partials/page_head.html" with title=title lead=lead %}
+<section class="section section--alt" id="classes">
+  <div class="container">
+    {% if classes or graduates %}
+    <div class="class-grid">
+      {% for c in classes %}
+      <a class="class-card" href="{% url 'student_class' grade=c.grade %}">
+        <span class="class-card__label">{% translate "Class" %}</span>
+        <span class="class-card__grade">{{ c.grade }}</span>
+        <span class="class-card__foot">
+          <span class="avatars" aria-hidden="true">{% for student in c.preview %}<span class="student-photo student-photo--xs">{% include "school/partials/student_photo.html" %}</span>{% endfor %}</span>
+          <span class="class-card__count">{% blocktranslate with n=c.count %}Students: {{ n }}{% endblocktranslate %}</span>
+        </span>
+        <span class="class-card__arrow" aria-hidden="true">{% include "school/partials/icon.html" with name="arrow" %}</span>
+      </a>
+      {% endfor %}
+      {% if graduates %}
+      <a class="class-card class-card--grad" href="{% url 'student_graduates' %}">
+        <span class="class-card__label">{% if graduates.years %}{{ graduates.years|first }}{% if graduates.years|length > 1 %}–{{ graduates.years|last }}{% endif %}{% else %}&nbsp;{% endif %}</span>
+        <span class="class-card__grade">{% translate "Graduates" %}</span>
+        <span class="class-card__foot">
+          <span class="avatars" aria-hidden="true">{% for student in graduates.preview %}<span class="student-photo student-photo--xs">{% include "school/partials/student_photo.html" %}</span>{% endfor %}</span>
+          <span class="class-card__count">{% blocktranslate with n=graduates.count %}Students: {{ n }}{% endblocktranslate %}</span>
+        </span>
+        <span class="class-card__arrow" aria-hidden="true">{% include "school/partials/icon.html" with name="arrow" %}</span>
+      </a>
+      {% endif %}
+    </div>
+    {% else %}<p class="empty">{% translate "No student cards here yet." %}</p>{% endif %}
+  </div>
+</section>
+{% endblock %}

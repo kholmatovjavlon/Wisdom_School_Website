@@ -1,0 +1,1933 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-22 20:33+0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n%100>=11 && n%100<=14)? 2 : 3);\n"
+
+#: config/settings.py:122
+msgid "O‘zbekcha"
+msgstr ""
+
+#: config/settings.py:123
+msgid "Русский"
+msgstr ""
+
+#: config/settings.py:124
+msgid "English"
+msgstr ""
+
+#: config/settings.py:200
+msgid "Site management"
+msgstr "Управление сайтом"
+
+#: config/settings.py:229
+msgid "Requests"
+msgstr "Заявки"
+
+#: config/settings.py:232
+msgid "Admissions enquiries"
+msgstr "Заявки на поступление"
+
+#: config/settings.py:233
+msgid "Contact messages"
+msgstr "Сообщения с сайта"
+
+#: config/settings.py:237 school/context_processors.py:20
+#: templates/base.html:125 templates/school/student_detail.html:9
+#: templates/school/student_list.html:2 templates/school/student_table.html:6
+msgid "Students"
+msgstr "Ученики"
+
+#: config/settings.py:240 school/dashboard.py:16 school/staff.py:20
+msgid "Student cards"
+msgstr "Карточки учеников"
+
+#: config/settings.py:244
+msgid "Site content"
+msgstr "Контент сайта"
+
+#: config/settings.py:247 school/dashboard.py:18 templates/base.html:124
+#: templates/school/home.html:141 templates/school/news_detail.html:9
+#: templates/school/news_list.html:2
+msgid "News"
+msgstr "Новости"
+
+#: config/settings.py:248
+msgid "News categories"
+msgstr "Категории новостей"
+
+#: config/settings.py:249 school/context_processors.py:12
+#: school/dashboard.py:30 school/staff.py:22 templates/base.html:123
+#: templates/school/home.html:98
+msgid "Teachers"
+msgstr "Учителя"
+
+#: config/settings.py:250 school/staff.py:25
+msgid "Learning stages"
+msgstr "Ступени обучения"
+
+#: config/settings.py:251 school/context_processors.py:13
+#: school/dashboard.py:20 school/staff.py:23 templates/school/home.html:119
+msgid "Gallery"
+msgstr "Галерея"
+
+#: config/settings.py:252 school/context_processors.py:14 school/staff.py:24
+#: templates/base.html:126
+msgid "FAQ"
+msgstr "Вопросы"
+
+#: config/settings.py:256
+msgid "Settings"
+msgstr "Настройки"
+
+#: config/settings.py:259 school/staff.py:26
+msgid "Contacts and social networks"
+msgstr "Контакты и соцсети"
+
+#: config/settings.py:260
+msgid "Staff and access"
+msgstr "Сотрудники и доступ"
+
+#: school/admin.py:69
+msgid "Fill in this field at least in one language."
+msgstr "Заполните это поле хотя бы на одном языке."
+
+#: school/admin.py:94
+msgid "Wisdom School — site management"
+msgstr "Wisdom School — управление сайтом"
+
+#: school/admin.py:95
+msgid "Wisdom School"
+msgstr "Wisdom School"
+
+#: school/admin.py:96 school/unfold_strings.py:85 templates/base.html:76
+#: templates/school/partials/page_head.html:3
+#: templates/school/student_detail.html:9
+msgid "Home"
+msgstr "Главная"
+
+#: school/admin.py:108 school/context_processors.py:15 school/dashboard.py:32
+#: templates/school/home.html:219
+msgid "Contacts"
+msgstr "Контакты"
+
+#: school/admin.py:109
+msgid "Social networks"
+msgstr "Социальные сети"
+
+#: school/admin.py:110
+msgid "Header"
+msgstr "Шапка сайта"
+
+#: school/admin.py:133 school/admin.py:209 school/models.py:85
+#: school/models.py:266
+msgid "photo"
+msgstr "фото"
+
+#: school/admin.py:155 school/admin.py:166 school/models.py:128
+#: school/models.py:163
+msgid "image"
+msgstr "изображение"
+
+#: school/admin.py:204 templates/school/student_detail.html:15
+#: templates/school/student_table.html:29
+msgid "Graduate"
+msgstr "Выпускник"
+
+#: school/admin.py:205
+msgid "Publication"
+msgstr "Публикация"
+
+#: school/admin.py:215
+msgid "Export selected to CSV (Excel)"
+msgstr "Выгрузить выбранные в CSV (Excel)"
+
+#: school/admin.py:237
+msgid "Mark as done"
+msgstr "Отметить как обработанные"
+
+#: school/admin.py:242
+msgid "Mark as in progress"
+msgstr "Отметить «в работе»"
+
+#: school/apps.py:8
+msgid "School website"
+msgstr "Сайт школы"
+
+#: school/context_processors.py:9 templates/base.html:121
+#: templates/school/home.html:36
+msgid "About"
+msgstr "О школе"
+
+#: school/context_processors.py:10 templates/base.html:122
+#: templates/school/home.html:59
+msgid "Learning"
+msgstr "Обучение"
+
+#: school/context_processors.py:11 templates/school/home.html:80
+msgid "Directions"
+msgstr "Направления"
+
+#: school/dashboard.py:13
+msgid "New admissions enquiries"
+msgstr "Новые заявки на поступление"
+
+#: school/dashboard.py:24
+msgid "Add a student"
+msgstr "Добавить ученика"
+
+#: school/dashboard.py:24
+msgid "Card with results, universities and exams"
+msgstr "Карточка с результатами, университетами и экзаменами"
+
+#: school/dashboard.py:26
+msgid "Write news"
+msgstr "Написать новость"
+
+#: school/dashboard.py:26
+msgid "Appears in the news section of the site"
+msgstr "Появится в разделе новостей на сайте"
+
+#: school/dashboard.py:28
+msgid "Add a photo"
+msgstr "Добавить фото"
+
+#: school/dashboard.py:28
+msgid "To the gallery on the home page"
+msgstr "В галерею на главной странице"
+
+#: school/dashboard.py:30
+msgid "Add or edit teachers"
+msgstr "Добавить или изменить учителей"
+
+#: school/dashboard.py:32
+msgid "Phone, address, social networks"
+msgstr "Телефон, адрес, соцсети"
+
+#: school/dashboard.py:34
+msgid "Open the site"
+msgstr "Открыть сайт"
+
+#: school/dashboard.py:34
+msgid "See how everything looks"
+msgstr "Посмотреть, как всё выглядит"
+
+#: school/forms.py:21
+msgid "I agree to the processing of my personal data."
+msgstr "Я согласен(на) на обработку персональных данных."
+
+#: school/forms.py:27
+msgid "Parent's name"
+msgstr "Имя родителя"
+
+#: school/forms.py:28 templates/school/home.html:223
+msgid "Phone"
+msgstr "Телефон"
+
+#: school/forms.py:29
+msgid "Child's stage"
+msgstr "Ступень обучения ребёнка"
+
+#: school/forms.py:30
+msgid "How should we contact you?"
+msgstr "Как с вами связаться?"
+
+#: school/forms.py:33
+msgid "For example, Dilnoza"
+msgstr "Например, Дилноза"
+
+#: school/forms.py:44
+msgid "Select a stage"
+msgstr "Выберите ступень"
+
+#: school/forms.py:52
+msgid ""
+"I have read the privacy policy and agree to be contacted about my message."
+msgstr ""
+"Я ознакомлен(а) с политикой конфиденциальности и согласен(на), чтобы со мной"
+" связались."
+
+#: school/forms.py:58
+msgid "Full name"
+msgstr "Полное имя"
+
+#: school/forms.py:59
+msgid "Email address"
+msgstr "Электронная почта"
+
+#: school/forms.py:60
+msgid "Subject"
+msgstr "Тема"
+
+#: school/forms.py:61
+msgid "Message"
+msgstr "Сообщение"
+
+#: school/forms.py:64
+msgid "Your full name"
+msgstr "Ваше полное имя"
+
+#: school/forms.py:66
+msgid "How can we help?"
+msgstr "Чем мы можем помочь?"
+
+#: school/forms.py:71
+msgid "Select a subject"
+msgstr "Выберите тему"
+
+#: school/models.py:12
+msgid "tagline"
+msgstr "девиз"
+
+#: school/models.py:13
+msgid "Leave empty to use the standard text."
+msgstr "Оставьте пустым, чтобы использовать стандартный текст."
+
+#: school/models.py:14 school/models.py:207
+msgid "phone"
+msgstr "телефон"
+
+#: school/models.py:15
+msgid "second phone"
+msgstr "второй телефон"
+
+#: school/models.py:16 school/models.py:206 school/models.py:237
+msgid "e-mail"
+msgstr "e-mail"
+
+#: school/models.py:17
+msgid "address"
+msgstr "адрес"
+
+#: school/models.py:18
+msgid "working hours"
+msgstr "часы работы"
+
+#: school/models.py:19
+msgid "map link"
+msgstr "ссылка на карту"
+
+#: school/models.py:20
+msgid "Link to the school on Google Maps or Yandex Maps."
+msgstr "Ссылка на школу в Google Maps или Яндекс Картах."
+
+#: school/models.py:27 school/models.py:28
+msgid "site settings"
+msgstr "настройки сайта"
+
+#: school/models.py:31
+msgid "Site settings"
+msgstr "Настройки сайта"
+
+#: school/models.py:50 school/unfold_strings.py:31
+msgid "Light"
+msgstr "Светлая"
+
+#: school/models.py:51
+msgid "Lavender"
+msgstr "Лавандовый"
+
+#: school/models.py:55 school/models.py:120 school/models.py:305
+msgid "title"
+msgstr "название"
+
+#: school/models.py:56
+msgid "short tagline"
+msgstr "короткая подпись"
+
+#: school/models.py:57
+msgid "Shown in small capitals, e.g. “A joyful beginning”."
+msgstr "Показывается мелкими заглавными, например «Радостное начало»."
+
+#: school/models.py:58
+msgid "summary for the home page"
+msgstr "описание для главной страницы"
+
+#: school/models.py:59
+msgid "headline"
+msgstr "подзаголовок"
+
+#: school/models.py:60
+msgid "description"
+msgstr "описание"
+
+#: school/models.py:61
+msgid "highlights"
+msgstr "ключевые пункты"
+
+#: school/models.py:62
+msgid "One item per line."
+msgstr "Один пункт на строку."
+
+#: school/models.py:63 school/models.py:86
+msgid "card colour"
+msgstr "цвет карточки"
+
+#: school/models.py:65 school/models.py:88 school/models.py:103
+#: school/models.py:165 school/models.py:181 school/models.py:272
+#: school/models.py:310 school/models.py:325
+msgid "order"
+msgstr "порядок"
+
+#: school/models.py:66 school/models.py:89 school/models.py:166
+#: school/models.py:182 school/models.py:270
+msgid "show on site"
+msgstr "показывать на сайте"
+
+#: school/models.py:70 school/models.py:208
+msgid "learning stage"
+msgstr "ступень обучения"
+
+#: school/models.py:71
+msgid "learning stages"
+msgstr "ступени обучения"
+
+#: school/models.py:82 school/models.py:236 school/models.py:263
+msgid "full name"
+msgstr "ФИО"
+
+#: school/models.py:83
+msgid "subject / role"
+msgstr "предмет / должность"
+
+#: school/models.py:84
+msgid "short description"
+msgstr "краткое описание"
+
+#: school/models.py:93
+msgid "teacher"
+msgstr "учитель"
+
+#: school/models.py:94
+msgid "teachers"
+msgstr "учителя"
+
+#: school/models.py:101
+msgid "name"
+msgstr "название"
+
+#: school/models.py:102 school/models.py:121
+msgid "slug"
+msgstr "адрес (slug)"
+
+#: school/models.py:107
+msgid "news category"
+msgstr "категория новостей"
+
+#: school/models.py:108
+msgid "news categories"
+msgstr "категории новостей"
+
+#: school/models.py:122
+msgid "Part of the page address. Filled in automatically if left empty."
+msgstr ""
+"Часть адреса страницы. Заполняется автоматически, если оставить пустым."
+
+#: school/models.py:123
+msgid "category"
+msgstr "категория"
+
+#: school/models.py:125
+msgid "short summary"
+msgstr "краткое описание"
+
+#: school/models.py:126
+msgid "text"
+msgstr "текст"
+
+#: school/models.py:127
+msgid "Separate paragraphs with an empty line."
+msgstr "Разделяйте абзацы пустой строкой."
+
+#: school/models.py:129
+msgid "publication date"
+msgstr "дата публикации"
+
+#: school/models.py:130
+msgid "published"
+msgstr "опубликовано"
+
+#: school/models.py:131
+msgid "featured story"
+msgstr "главная новость"
+
+#: school/models.py:132
+msgid "Shown large at the top of the news page."
+msgstr "Показывается крупно вверху страницы новостей."
+
+#: school/models.py:139
+msgid "news post"
+msgstr "новость"
+
+#: school/models.py:140
+msgid "news"
+msgstr "новости"
+
+#: school/models.py:164
+msgid "caption"
+msgstr "подпись"
+
+#: school/models.py:167
+msgid "added"
+msgstr "добавлено"
+
+#: school/models.py:171
+msgid "gallery photo"
+msgstr "фото галереи"
+
+#: school/models.py:172
+msgid "gallery"
+msgstr "галерея"
+
+#: school/models.py:179
+msgid "question"
+msgstr "вопрос"
+
+#: school/models.py:180
+msgid "answer"
+msgstr "ответ"
+
+#: school/models.py:186
+msgid "admissions question"
+msgstr "вопрос о поступлении"
+
+#: school/models.py:187
+msgid "admissions questions (FAQ)"
+msgstr "вопросы о поступлении (FAQ)"
+
+#: school/models.py:194
+msgid "New"
+msgstr "Новая"
+
+#: school/models.py:195
+msgid "In progress"
+msgstr "В работе"
+
+#: school/models.py:196
+msgid "Done"
+msgstr "Обработана"
+
+#: school/models.py:201
+msgid "Phone call"
+msgstr "Звонок"
+
+#: school/models.py:202
+msgid "School tour"
+msgstr "Сразу на экскурсию"
+
+#: school/models.py:203
+msgid "Information by message"
+msgstr "Информация сообщением"
+
+#: school/models.py:205
+msgid "parent / guardian name"
+msgstr "имя родителя / опекуна"
+
+#: school/models.py:210
+msgid "preferred next step"
+msgstr "следующий шаг"
+
+#: school/models.py:212 school/models.py:239
+msgid "message"
+msgstr "сообщение"
+
+#: school/models.py:213 school/models.py:240
+msgid "consent to be contacted"
+msgstr "согласие на связь"
+
+#: school/models.py:214 school/models.py:241
+msgid "site language"
+msgstr "язык сайта"
+
+#: school/models.py:215 school/models.py:242
+msgid "status"
+msgstr "статус"
+
+#: school/models.py:217
+msgid "staff notes"
+msgstr "заметки сотрудников"
+
+#: school/models.py:218 school/models.py:244
+msgid "received"
+msgstr "получено"
+
+#: school/models.py:222
+msgid "admissions enquiry"
+msgstr "заявка на поступление"
+
+#: school/models.py:223
+msgid "admissions enquiries"
+msgstr "заявки на поступление"
+
+#: school/models.py:231
+msgid "General question"
+msgstr "Общий вопрос"
+
+#: school/models.py:232 templates/school/home.html:180
+msgid "Admissions"
+msgstr "Поступление"
+
+#: school/models.py:233
+msgid "School visit"
+msgstr "Посещение школы"
+
+#: school/models.py:234 school/models.py:340
+msgid "Other"
+msgstr "Другой"
+
+#: school/models.py:238
+msgid "subject"
+msgstr "тема"
+
+#: school/models.py:248
+msgid "contact message"
+msgstr "сообщение с сайта"
+
+#: school/models.py:249
+msgid "contact messages"
+msgstr "сообщения с сайта"
+
+#: school/models.py:264
+msgid "class"
+msgstr "класс"
+
+#: school/models.py:265
+msgid "For example: 11-A. Leave empty for graduates."
+msgstr "Например: 11-А. Для выпускников можно оставить пустым."
+
+#: school/models.py:267
+msgid "graduate"
+msgstr "выпускник"
+
+#: school/models.py:268
+msgid "Shown in the “Graduates” section."
+msgstr "Показывается в разделе «Выпускники»."
+
+#: school/models.py:269
+msgid "graduation year"
+msgstr "год выпуска"
+
+#: school/models.py:271
+msgid "Only with the consent of the student's parents."
+msgstr "Только с согласия родителей ученика."
+
+#: school/models.py:273
+msgid "updated"
+msgstr "обновлено"
+
+#: school/models.py:280
+msgid "student card"
+msgstr "карточка ученика"
+
+#: school/models.py:281
+msgid "student cards"
+msgstr "карточки учеников"
+
+#: school/models.py:300
+msgid "Certificate"
+msgstr "Сертификат"
+
+#: school/models.py:301
+msgid "Sport"
+msgstr "Спорт"
+
+#: school/models.py:304
+msgid "type"
+msgstr "тип"
+
+#: school/models.py:306
+msgid "For example: IELTS 7.5, city football championship."
+msgstr "Например: IELTS 7.5, чемпионат города по футболу."
+
+#: school/models.py:307
+msgid "result / place"
+msgstr "результат / место"
+
+#: school/models.py:308
+msgid "date"
+msgstr "дата"
+
+#: school/models.py:309
+msgid "certificate image"
+msgstr "изображение сертификата"
+
+#: school/models.py:314
+msgid "result"
+msgstr "результат"
+
+#: school/models.py:315
+msgid "results (certificates and sport)"
+msgstr "результаты (сертификаты и спорт)"
+
+#: school/models.py:323
+msgid "university"
+msgstr "университет"
+
+#: school/models.py:324
+msgid "country"
+msgstr "страна"
+
+#: school/models.py:329
+msgid "planned university"
+msgstr "планируемый университет"
+
+#: school/models.py:330
+msgid "planned universities"
+msgstr "планируемые университеты"
+
+#: school/models.py:343 school/models.py:352
+msgid "exam"
+msgstr "экзамен"
+
+#: school/models.py:344
+msgid "exam name"
+msgstr "название экзамена"
+
+#: school/models.py:345
+msgid "Only if “Other” is selected."
+msgstr "Только если выбран «Другой»."
+
+#: school/models.py:346
+msgid "exam date"
+msgstr "дата экзамена"
+
+#: school/models.py:347
+msgid "plan / target score"
+msgstr "план / целевой балл"
+
+#: school/models.py:348
+msgid "score received"
+msgstr "полученный балл"
+
+#: school/models.py:353
+msgid "exam plan (IELTS, SAT)"
+msgstr "план экзаменов (IELTS, SAT)"
+
+#: school/models.py:374
+msgid "staff member"
+msgstr "сотрудник"
+
+#: school/models.py:375
+msgid "staff"
+msgstr "сотрудники"
+
+#: school/staff.py:13
+msgid "Administrator: can do everything, including managing staff"
+msgstr "Администратор: может всё, в том числе управлять сотрудниками"
+
+#: school/staff.py:14
+msgid "Moderator: works only in the sections ticked below"
+msgstr "Модератор: работает только в отмеченных ниже разделах"
+
+#: school/staff.py:19
+msgid "Requests (admissions enquiries and messages)"
+msgstr "Заявки (на поступление и сообщения)"
+
+#: school/staff.py:21
+msgid "News and news categories"
+msgstr "Новости и категории новостей"
+
+#: school/staff_admin.py:25 school/staff_admin.py:150
+msgid "Role"
+msgstr "Роль"
+
+#: school/staff_admin.py:28 school/staff_admin.py:154 templates/base.html:119
+msgid "Sections"
+msgstr "Разделы"
+
+#: school/staff_admin.py:30
+msgid "For moderators only: the menu shows just these sections."
+msgstr "Только для модераторов: в меню будут видны только эти разделы."
+
+#: school/staff_admin.py:32
+msgid "May delete"
+msgstr "Может удалять"
+
+#: school/staff_admin.py:33
+msgid "Without this a moderator can add and edit, but not delete."
+msgstr "Без этой галочки модератор может добавлять и изменять, но не удалять."
+
+#: school/staff_admin.py:34
+msgid "Password"
+msgstr "Пароль"
+
+#: school/staff_admin.py:36
+msgid "Password again"
+msgstr "Пароль ещё раз"
+
+#: school/staff_admin.py:47
+msgid ""
+"Turn off instead of deleting: the person cannot log in, but their change "
+"history stays."
+msgstr ""
+"Отключайте вместо удаления: человек не сможет войти, а история его изменений"
+" сохранится."
+
+#: school/staff_admin.py:49
+msgid "First name"
+msgstr "Имя"
+
+#: school/staff_admin.py:50
+msgid "Last name"
+msgstr "Фамилия"
+
+#: school/staff_admin.py:54
+msgid "New password"
+msgstr "Новый пароль"
+
+#: school/staff_admin.py:55
+msgid "Leave empty to keep the current password."
+msgstr "Оставьте пустым, чтобы не менять пароль."
+
+#: school/staff_admin.py:65
+msgid "The two passwords do not match."
+msgstr "Пароли не совпадают."
+
+#: school/staff_admin.py:72
+msgid "Tick at least one section for a moderator."
+msgstr "Отметьте хотя бы один раздел для модератора."
+
+#: school/staff_admin.py:77
+msgid ""
+"This is the only active administrator. Make someone else an administrator "
+"first."
+msgstr ""
+"Это единственный активный администратор. Сначала назначьте администратором "
+"кого-то другого."
+
+#: school/staff_admin.py:80
+msgid "You cannot remove your own administrator rights."
+msgstr "Нельзя снять права администратора с самого себя."
+
+#: school/staff_admin.py:93
+msgid "Login"
+msgstr "Вход"
+
+#: school/staff_admin.py:94
+msgid "Person"
+msgstr "Сотрудник"
+
+#: school/staff_admin.py:95
+msgid "Access"
+msgstr "Доступ"
+
+#: school/staff_admin.py:144 school/unfold_strings.py:104
+msgid "Your password was changed."
+msgstr "Ваш пароль изменён."
+
+#: school/staff_admin.py:146
+msgid "Name"
+msgstr "Имя"
+
+#: school/staff_admin.py:152
+msgid "Administrator"
+msgstr "Администратор"
+
+#: school/staff_admin.py:152
+msgid "Moderator"
+msgstr "Модератор"
+
+#: school/staff_admin.py:157
+msgid "All"
+msgstr "Все"
+
+#: school/unfold_strings.py:8
+msgid "Search apps and models..."
+msgstr "Поиск по разделам..."
+
+#: school/unfold_strings.py:9
+msgid "Type to search"
+msgstr "Введите для поиска"
+
+#: school/unfold_strings.py:10
+msgid "Filters"
+msgstr "Фильтры"
+
+#: school/unfold_strings.py:11
+msgid "Apply Filters"
+msgstr "Применить фильтры"
+
+#: school/unfold_strings.py:12
+msgid "Clear all filters"
+msgstr "Сбросить все фильтры"
+
+#: school/unfold_strings.py:13
+msgid "Reset filters"
+msgstr "Сбросить фильтры"
+
+#: school/unfold_strings.py:14
+msgid "Choose file to upload"
+msgstr "Выберите файл"
+
+#: school/unfold_strings.py:15
+msgid "Current file"
+msgstr "Текущий файл"
+
+#: school/unfold_strings.py:16
+msgid "Image preview"
+msgstr "Просмотр изображения"
+
+#: school/unfold_strings.py:17
+msgid "Add new item"
+msgstr "Добавить"
+
+#: school/unfold_strings.py:18
+msgid "Add row"
+msgstr "Добавить строку"
+
+#: school/unfold_strings.py:19
+msgid "All applications"
+msgstr "Все разделы"
+
+#: school/unfold_strings.py:20
+msgid "Return to site"
+msgstr "Вернуться на сайт"
+
+#: school/unfold_strings.py:21
+msgid "View site"
+msgstr "Открыть сайт"
+
+#: school/unfold_strings.py:22
+msgid "View on site"
+msgstr "Смотреть на сайте"
+
+#: school/unfold_strings.py:23
+msgid "Log out"
+msgstr "Выйти"
+
+#: school/unfold_strings.py:24 school/unfold_strings.py:83
+msgid "Log in"
+msgstr "Войти"
+
+#: school/unfold_strings.py:25 school/unfold_strings.py:102
+msgid "Log in again"
+msgstr "Войти снова"
+
+#: school/unfold_strings.py:26
+msgid "Change password"
+msgstr "Изменить пароль"
+
+#: school/unfold_strings.py:27
+msgid "Welcome back to"
+msgstr "С возвращением в"
+
+#: school/unfold_strings.py:28
+msgid "Welcome"
+msgstr "Добро пожаловать"
+
+#: school/unfold_strings.py:29
+msgid "Forgotten your password or username?"
+msgstr "Забыли пароль или логин?"
+
+#: school/unfold_strings.py:30
+msgid "Toggle password visibility"
+msgstr "Показать / скрыть пароль"
+
+#: school/unfold_strings.py:32
+msgid "Dark"
+msgstr "Тёмная"
+
+#: school/unfold_strings.py:33
+msgid "System"
+msgstr "Как в системе"
+
+#: school/unfold_strings.py:34
+msgid "No results found"
+msgstr "Ничего не найдено"
+
+#: school/unfold_strings.py:35
+msgid "No results matching your query"
+msgstr "Ничего не найдено по запросу"
+
+#: school/unfold_strings.py:36
+msgid ""
+"This page yielded into no results. Create a new item or reset your filters."
+msgstr "Здесь пока ничего нет. Добавьте новую запись или сбросьте фильтры."
+
+#: school/unfold_strings.py:37
+msgid "Recent searches"
+msgstr "Недавние запросы"
+
+#: school/unfold_strings.py:38
+msgid "No recent searches"
+msgstr "Недавних запросов нет"
+
+#: school/unfold_strings.py:39
+msgid "Run the selected action"
+msgstr "Выполнить выбранное действие"
+
+#: school/unfold_strings.py:40
+msgid "Select action"
+msgstr "Выберите действие"
+
+#: school/unfold_strings.py:41
+msgid "Select action to run"
+msgstr "Выберите действие"
+
+#: school/unfold_strings.py:42
+msgid "Run"
+msgstr "Выполнить"
+
+#: school/unfold_strings.py:43
+msgid "Select all rows"
+msgstr "Выбрать все строки"
+
+#: school/unfold_strings.py:44 school/unfold_strings.py:87
+msgid "Clear selection"
+msgstr "Снять выделение"
+
+#: school/unfold_strings.py:45
+msgid "Click here to select the objects across all pages"
+msgstr "Выбрать записи на всех страницах"
+
+#: school/unfold_strings.py:46
+msgid "More actions"
+msgstr "Другие действия"
+
+#: school/unfold_strings.py:47
+msgid "Show counts"
+msgstr "Показать количество"
+
+#: school/unfold_strings.py:48
+msgid "Hide counts"
+msgstr "Скрыть количество"
+
+#: school/unfold_strings.py:49
+msgid "Filter navigation items"
+msgstr "Поиск по меню"
+
+#: school/unfold_strings.py:50
+msgid "Loading more results..."
+msgstr "Загрузка..."
+
+#: school/unfold_strings.py:51
+msgid "Select value"
+msgstr "Выберите значение"
+
+#: school/unfold_strings.py:52
+msgid "Collapse"
+msgstr "Свернуть"
+
+#: school/unfold_strings.py:53
+msgid "Expand row"
+msgstr "Развернуть"
+
+#: school/unfold_strings.py:54
+msgid "Go back"
+msgstr "Назад"
+
+#: school/unfold_strings.py:55 school/unfold_strings.py:100
+msgid "Save and view"
+msgstr "Сохранить и просмотреть"
+
+#: school/unfold_strings.py:56
+msgid "This item will be deleted."
+msgstr "Эта запись будет удалена."
+
+#: school/unfold_strings.py:57 school/unfold_strings.py:91
+msgid "No, take me back"
+msgstr "Нет, отменить и вернуться к выбору"
+
+#: school/unfold_strings.py:58 school/unfold_strings.py:90
+msgid "Yes, I’m sure"
+msgstr "Да, я уверен"
+
+#: school/unfold_strings.py:59
+msgid "Date from"
+msgstr "Дата с"
+
+#: school/unfold_strings.py:60
+msgid "Date to"
+msgstr "Дата по"
+
+#: school/unfold_strings.py:61
+msgid "Not enough data."
+msgstr "Недостаточно данных."
+
+#: school/unfold_strings.py:62
+msgid "No data"
+msgstr "Нет данных"
+
+#: school/unfold_strings.py:63
+msgid "Recent actions"
+msgstr "Последние действия"
+
+#: school/unfold_strings.py:64
+msgid "Toggle sorting"
+msgstr "Сортировать"
+
+#: school/unfold_strings.py:65
+msgid "Remove from sorting"
+msgstr "Убрать сортировку"
+
+#: school/unfold_strings.py:66
+msgid "Manage user"
+msgstr "Управление пользователем"
+
+#: school/unfold_strings.py:67
+msgid "Manage group"
+msgstr "Управление группой"
+
+#: school/unfold_strings.py:68
+msgid "General"
+msgstr "Основное"
+
+#: school/unfold_strings.py:69
+msgid "User permissions"
+msgstr "Права пользователя"
+
+#: school/unfold_strings.py:70
+msgid "Group permissions"
+msgstr "Права группы"
+
+#: school/unfold_strings.py:71
+msgid "You have been successfully logged out from the administration"
+msgstr "Вы вышли из панели управления"
+
+#: school/unfold_strings.py:72
+#, python-brace-format
+msgid "The {name} “{obj}” was added successfully."
+msgstr "{name} \"{obj}\" был успешно добавлен."
+
+#: school/unfold_strings.py:73
+msgid "You may edit it again below."
+msgstr "Вы можете снова изменить этот объект ниже."
+
+#: school/unfold_strings.py:74
+#, python-brace-format
+msgid ""
+"The {name} “{obj}” was added successfully. You may add another {name} below."
+msgstr ""
+"{name} “{obj}“ был успешно добавлен. Вы можете добавить еще один {name} "
+"ниже."
+
+#: school/unfold_strings.py:75
+#, python-brace-format
+msgid ""
+"The {name} “{obj}” was changed successfully. You may edit it again below."
+msgstr ""
+"{name} “{obj}“ был изменен успешно. Вы можете отредактировать его снова "
+"ниже."
+
+#: school/unfold_strings.py:76
+#, python-brace-format
+msgid ""
+"The {name} “{obj}” was added successfully. You may edit it again below."
+msgstr ""
+"{name} «{obj}» успешно добавлен(а). Ниже можно продолжить редактирование."
+
+#: school/unfold_strings.py:77
+#, python-brace-format
+msgid ""
+"The {name} “{obj}” was changed successfully. You may add another {name} "
+"below."
+msgstr "{name} “{obj}“ был изменен. Вы можете добавить еще один {name} ниже."
+
+#: school/unfold_strings.py:78
+msgid ""
+"Items must be selected in order to perform actions on them. No items have "
+"been changed."
+msgstr ""
+"Чтобы произвести действия над объектами, необходимо их выбрать. Объекты не "
+"были изменены."
+
+#: school/unfold_strings.py:79
+msgid "No action selected."
+msgstr "Действие не выбрано."
+
+#: school/unfold_strings.py:80
+#, python-format
+msgid "%(total_count)s selected"
+msgstr "Выбрано: %(total_count)s"
+
+#: school/unfold_strings.py:81
+#, python-format
+msgid "0 of %(cnt)s selected"
+msgstr "Выбрано 0 объектов из %(cnt)s "
+
+#: school/unfold_strings.py:82
+msgid "Site administration"
+msgstr "Администрирование сайта"
+
+#: school/unfold_strings.py:84
+msgid "Page not found"
+msgstr "Страница не найдена"
+
+#: school/unfold_strings.py:86
+msgid "Go"
+msgstr "Выполнить"
+
+#: school/unfold_strings.py:88
+msgid "Please correct the error below."
+msgstr "Пожалуйста, исправьте ошибку ниже."
+
+#: school/unfold_strings.py:89
+msgid "History"
+msgstr "История"
+
+#: school/unfold_strings.py:92
+#, python-format
+msgid ""
+"Are you sure you want to delete the %(object_name)s \"%(escaped_object)s\"? "
+"All of the following related items will be deleted:"
+msgstr ""
+"Вы уверены, что хотите удалить %(object_name)s \"%(escaped_object)s\"? Все "
+"следующие связанные объекты также будут удалены:"
+
+#: school/unfold_strings.py:93
+#, python-format
+msgid ""
+"Are you sure you want to delete the selected %(objects_name)s? All of the "
+"following objects and their related items will be deleted:"
+msgstr ""
+"Вы уверены, что хотите удалить %(objects_name)s? Все следующие объекты и "
+"связанные с ними элементы будут удалены:"
+
+#: school/unfold_strings.py:94
+msgid "Delete multiple objects"
+msgstr "Удалить несколько объектов"
+
+#: school/unfold_strings.py:95
+msgid "Objects"
+msgstr "Объекты"
+
+#: school/unfold_strings.py:96
+msgid "Show all"
+msgstr "Показать все"
+
+#: school/unfold_strings.py:97
+msgid "Save as new"
+msgstr "Сохранить как новый объект"
+
+#: school/unfold_strings.py:98
+msgid "Save and add another"
+msgstr "Сохранить и добавить другой объект"
+
+#: school/unfold_strings.py:99
+msgid "Save and continue editing"
+msgstr "Сохранить и продолжить редактирование"
+
+#: school/unfold_strings.py:101
+msgid "Close"
+msgstr "Закрыть"
+
+#: school/unfold_strings.py:103
+msgid "Password change"
+msgstr "Изменение пароля"
+
+#: school/unfold_strings.py:105
+msgid "Change my password"
+msgstr "Изменить мой пароль"
+
+#: school/unfold_strings.py:106
+msgid "New password:"
+msgstr "Новый пароль:"
+
+#: school/unfold_strings.py:107
+msgid "Confirm password:"
+msgstr "Подтвердите пароль:"
+
+#: school/unfold_strings.py:108
+#, python-format
+msgid "Select %s to change"
+msgstr "Выберите %s для изменения"
+
+#: school/unfold_strings.py:109
+msgid "Date/time"
+msgstr "Дата и время"
+
+#: school/unfold_strings.py:110
+msgid "User"
+msgstr "Пользователь"
+
+#: school/unfold_strings.py:111
+msgid "Action"
+msgstr "Действие"
+
+#: school/unfold_strings.py:112
+msgid "Added:"
+msgstr "Создано:"
+
+#: school/unfold_strings.py:113
+msgid "Changed:"
+msgstr "Изменено:"
+
+#: school/unfold_strings.py:114
+msgid "Deleted:"
+msgstr "Удалено:"
+
+#: school/urls.py:8
+msgid "about/"
+msgstr "o-shkole/"
+
+#: school/urls.py:9
+msgid "academics/"
+msgstr "obuchenie/"
+
+#: school/urls.py:10
+msgid "admissions/"
+msgstr "postuplenie/"
+
+#: school/urls.py:11
+msgid "faculty/"
+msgstr "uchitelya/"
+
+#: school/urls.py:12
+msgid "news/"
+msgstr "novosti/"
+
+#: school/urls.py:13
+msgid "news/<slug:slug>/"
+msgstr "novosti/<slug:slug>/"
+
+#: school/urls.py:14
+msgid "gallery/"
+msgstr "galereya/"
+
+#: school/urls.py:15
+msgid "contact/"
+msgstr "kontakty/"
+
+#: school/urls.py:16
+msgid "students/"
+msgstr "ucheniki/"
+
+#: school/urls.py:17
+msgid "students/<int:pk>/"
+msgstr "ucheniki/<int:pk>/"
+
+#: school/urls.py:18
+msgid "students/graduates/"
+msgstr "ucheniki/vypuskniki/"
+
+#: school/urls.py:19
+msgid "students/class/<str:grade>/"
+msgstr "ucheniki/klass/<str:grade>/"
+
+#: school/urls.py:20
+msgid "privacy/"
+msgstr "konfidentsialnost/"
+
+#: school/views.py:69
+msgid "Thank you! Your enquiry has been received. We will call you back soon."
+msgstr "Спасибо! Заявка получена. Мы скоро вам перезвоним."
+
+#: school/views.py:131 templates/school/student_detail.html:16
+#: templates/school/student_detail.html:48
+#, python-format
+msgid "Class %(grade)s"
+msgstr "Класс %(grade)s"
+
+#: school/views.py:138
+msgid "Our graduates"
+msgstr "Наши выпускники"
+
+#: templates/403.html:4 templates/403.html:14
+#| msgid "Access"
+msgid "No access"
+msgstr "Нет доступа"
+
+#: templates/403.html:15
+msgid ""
+"You don't have access to this section. Ask an administrator if you need it."
+msgstr ""
+"У вас нет доступа к этому разделу. Если он нужен, обратитесь к "
+"администратору."
+
+#: templates/403.html:16
+#| msgid "summary for the home page"
+msgid "Back to the admin home page"
+msgstr "На главную админки"
+
+#: templates/admin/index.html:4
+msgid "Django site admin"
+msgstr ""
+
+#: templates/admin/index.html:13
+#, python-format
+msgid "Hello, %(name)s!"
+msgstr "Здравствуйте, %(name)s!"
+
+#: templates/admin/index.html:14
+msgid ""
+"What would you like to do? The most common actions are below, everything "
+"else is in the menu on the left."
+msgstr "Что хотите сделать? Частые действия ниже, всё остальное в меню слева."
+
+#: templates/admin/index.html:27
+msgid "Quick actions"
+msgstr "Быстрые действия"
+
+#: templates/base.html:17 templates/base.html:24
+msgid "Wisdom School — private school in Tashkent"
+msgstr "Wisdom School — частная школа в Ташкенте"
+
+#: templates/base.html:18
+msgid ""
+"Wisdom School is a private school in Tashkent: strong teaching in three "
+"languages, small classes and care for every child, from grade 1 to 11."
+msgstr ""
+"Wisdom School — частная школа в Ташкенте: сильное обучение на трёх языках, "
+"небольшие классы и забота о каждом ребёнке с 1 по 11 класс."
+
+#: templates/base.html:25
+msgid "Knowledge, character and self-confidence."
+msgstr "Знания, характер и уверенность в себе."
+
+#: templates/base.html:54
+msgid "Skip to content"
+msgstr "Перейти к содержимому"
+
+#: templates/base.html:67 templates/base.html:97
+msgid "Language"
+msgstr "Язык"
+
+#: templates/base.html:78
+msgid "Private school · Tashkent"
+msgstr "Частная школа · Ташкент"
+
+#: templates/base.html:80
+msgid "Main menu"
+msgstr "Главное меню"
+
+#: templates/base.html:84
+msgid "Switch light / dark theme"
+msgstr "Переключить светлую / тёмную тему"
+
+#: templates/base.html:87 templates/base.html:100
+msgid "Enrol"
+msgstr "Записаться"
+
+#: templates/base.html:88
+msgid "Menu"
+msgstr "Меню"
+
+#: templates/base.html:116
+msgid ""
+"A private general education school in Tashkent. Knowledge, character and "
+"self-confidence."
+msgstr ""
+"Частная общеобразовательная школа в Ташкенте. Знания, характер и уверенность"
+" в себе."
+
+#: templates/base.html:130
+msgid "Get in touch"
+msgstr "Связаться с нами"
+
+#: templates/base.html:139
+msgid "All rights reserved."
+msgstr "Все права защищены."
+
+#: templates/base.html:140 templates/school/home.html:206
+#: templates/school/privacy.html:2 templates/school/privacy.html:4
+msgid "Privacy policy"
+msgstr "Политика конфиденциальности"
+
+#: templates/school/home.html:6
+msgid "Admissions open for the 2026/27 school year"
+msgstr "Открыт приём на 2026/27 учебный год"
+
+#: templates/school/home.html:7
+msgid "Knowledge, character"
+msgstr "Знания, характер"
+
+#: templates/school/home.html:7
+msgid "and"
+msgstr "и"
+
+#: templates/school/home.html:7
+msgid "self-confidence"
+msgstr "уверенность в себе"
+
+#: templates/school/home.html:8
+msgid ""
+"A private school in Tashkent’s Shaykhontohur district. A strong programme in"
+" three languages, small classes and attention to every child, from grade 1 "
+"to 11."
+msgstr ""
+"Частная школа в Шайхонтахурском районе Ташкента. Сильная программа на трёх "
+"языках, небольшие классы и внимание к каждому ребёнку — с 1 по 11 класс."
+
+#: templates/school/home.html:10 templates/school/home.html:181
+msgid "Book a school tour"
+msgstr "Записаться на экскурсию"
+
+#: templates/school/home.html:11
+msgid "About the school"
+msgstr "О школе"
+
+#: templates/school/home.html:14
+msgid "grades"
+msgstr "классы"
+
+#: templates/school/home.html:15
+msgid "languages of study"
+msgstr "языка обучения"
+
+#: templates/school/home.html:16
+msgid "up to 16"
+msgstr "до 16"
+
+#: templates/school/home.html:16
+msgid "pupils per class"
+msgstr "учеников в классе"
+
+#: templates/school/home.html:17
+msgid "directions"
+msgstr "направления"
+
+#: templates/school/home.html:21
+msgid "Students learning together"
+msgstr "Ученики учатся вместе"
+
+#: templates/school/home.html:24
+msgid "Free school tour"
+msgstr "Бесплатная экскурсия"
+
+#: templates/school/home.html:24
+msgid "Get to know the school in person"
+msgstr "Познакомьтесь со школой лично"
+
+#: templates/school/home.html:33
+msgid "Our school campus"
+msgstr "Кампус нашей школы"
+
+#: templates/school/home.html:37
+msgid "A school where every child is known by name"
+msgstr "Школа, где каждого ребёнка знают по имени"
+
+#: templates/school/home.html:38
+msgid ""
+"Wisdom School is a private general education school in Tashkent. We combine "
+"solid knowledge, character education and modern skills so children move "
+"confidently to university and adult life."
+msgstr ""
+"Wisdom School — частная общеобразовательная школа в Ташкенте. Мы соединяем "
+"крепкие знания, воспитание характера и современные навыки, чтобы дети "
+"уверенно шли в университет и во взрослую жизнь."
+
+#: templates/school/home.html:41
+msgid "State curriculum plus in-depth English"
+msgstr "Государственная программа плюс углублённый английский"
+
+#: templates/school/home.html:42
+msgid "Classes of up to 16 pupils: the teacher sees everyone"
+msgstr "Классы до 16 учеников — учитель видит каждого"
+
+#: templates/school/home.html:43
+msgid "Safe campus, meals and after-school care"
+msgstr "Безопасный кампус, питание и продлёнка"
+
+#: templates/school/home.html:48
+msgid "Care and safety"
+msgstr "Забота и безопасность"
+
+#: templates/school/home.html:48
+msgid "A friendly atmosphere where children feel calm and curious."
+msgstr "Дружелюбная атмосфера, где ребёнку спокойно и интересно учиться."
+
+#: templates/school/home.html:49
+msgid "Strong academic base"
+msgstr "Сильная академическая база"
+
+#: templates/school/home.html:49
+msgid "Deep knowledge in core subjects and olympiad preparation."
+msgstr "Глубокие знания по ключевым предметам и подготовка к олимпиадам."
+
+#: templates/school/home.html:50
+msgid "Leadership and character"
+msgstr "Лидерство и характер"
+
+#: templates/school/home.html:50
+msgid "We teach responsibility, respect and the ability to lead."
+msgstr "Учим ответственности, уважению и умению вести за собой."
+
+#: templates/school/home.html:60
+msgid "Three stages, one path"
+msgstr "Три ступени — один путь"
+
+#: templates/school/home.html:61
+msgid ""
+"From first letters to university entrance: each stage prepares for the next."
+msgstr ""
+"От первых букв до поступления в университет: каждый этап готовит к "
+"следующему."
+
+#: templates/school/home.html:81
+msgid "Four strengths, like on our crest"
+msgstr "Четыре силы — как на нашем гербе"
+
+#: templates/school/home.html:82
+msgid ""
+"The computer, the atom, the graduation cap and the chess knight on the "
+"Wisdom School crest are what the school lives by every day."
+msgstr ""
+"Компьютер, атом, академическая шапочка и шахматный конь на гербе Wisdom "
+"School — это то, чем школа живёт каждый день."
+
+#: templates/school/home.html:85
+msgid "IT and technology"
+msgstr "IT и технологии"
+
+#: templates/school/home.html:85
+msgid "Computer literacy, algorithms and first projects."
+msgstr "Компьютерная грамотность, алгоритмы и первые проекты."
+
+#: templates/school/home.html:86
+msgid "Natural sciences"
+msgstr "Естественные науки"
+
+#: templates/school/home.html:86
+msgid "Lab experiments in physics, chemistry and biology."
+msgstr "Опыты в лаборатории: физика, химия, биология."
+
+#: templates/school/home.html:87
+msgid "Path to university"
+msgstr "Путь в университет"
+
+#: templates/school/home.html:87
+msgid "Exam preparation, IELTS and SAT, career guidance."
+msgstr "Подготовка к экзаменам, IELTS и SAT, профориентация."
+
+#: templates/school/home.html:88
+msgid "Chess and logic"
+msgstr "Шахматы и логика"
+
+#: templates/school/home.html:88
+msgid "Strategic thinking and planning several moves ahead."
+msgstr "Стратегическое мышление и умение просчитывать ходы."
+
+#: templates/school/home.html:90
+msgid "Teaching in Uzbek, Russian and English"
+msgstr "Обучение на узбекском, русском и английском языках"
+
+#: templates/school/home.html:99
+msgid "Mentors families trust"
+msgstr "Наставники, которым доверяют"
+
+#: templates/school/home.html:100
+msgid ""
+"Experienced teachers who love their subject and know how to spark children’s"
+" interest."
+msgstr ""
+"Опытные педагоги, которые любят свой предмет и умеют зажечь интерес у детей."
+
+#: templates/school/home.html:120
+msgid "School life"
+msgstr "Жизнь школы"
+
+#: templates/school/home.html:122
+msgid "More photos on Instagram"
+msgstr "Больше фото в Instagram"
+
+#: templates/school/home.html:128
+msgid "Science lesson"
+msgstr "Урок естествознания"
+
+#: templates/school/home.html:129
+msgid "Chess club"
+msgstr "Шахматный клуб"
+
+#: templates/school/home.html:130
+msgid "School campus"
+msgstr "Территория школы"
+
+#: templates/school/home.html:142
+msgid "What’s new at school"
+msgstr "Что нового в школе"
+
+#: templates/school/home.html:144 templates/school/news_detail.html:17
+#: templates/school/news_list.html:11
+msgid "All news"
+msgstr "Все новости"
+
+#: templates/school/home.html:158
+msgid "Questions"
+msgstr "Вопросы"
+
+#: templates/school/home.html:159
+msgid "Parents’ frequent questions"
+msgstr "Частые вопросы родителей"
+
+#: templates/school/home.html:160
+msgid "Didn’t find an answer? Write to us and we will reply within a day."
+msgstr "Не нашли ответ? Напишите нам — ответим в течение дня."
+
+#: templates/school/home.html:162
+msgid "Ask on Telegram"
+msgstr "Спросить в Telegram"
+
+#: templates/school/home.html:182
+msgid ""
+"Leave a request: we will call you back within a working day, answer your "
+"questions and invite you to the school."
+msgstr ""
+"Оставьте заявку — мы перезвоним в течение рабочего дня, ответим на вопросы и"
+" пригласим в школу."
+
+#: templates/school/home.html:185
+msgid "Request on the website"
+msgstr "Заявка на сайте"
+
+#: templates/school/home.html:185
+msgid "Fill in the form: it takes a minute."
+msgstr "Заполните форму — это займёт минуту."
+
+#: templates/school/home.html:186
+msgid "Call from the office"
+msgstr "Звонок администратора"
+
+#: templates/school/home.html:186
+msgid "We answer your questions and find a convenient time."
+msgstr "Ответим на вопросы и подберём удобное время."
+
+#: templates/school/home.html:187
+msgid "Tour and meeting"
+msgstr "Экскурсия и знакомство"
+
+#: templates/school/home.html:187
+msgid "We show you the school and get to know your child."
+msgstr "Покажем школу и познакомимся с ребёнком."
+
+#: templates/school/home.html:192
+msgid "Admission request"
+msgstr "Заявка на поступление"
+
+#: templates/school/home.html:206
+msgid "I agree to the processing of my personal data"
+msgstr "Согласен(на) на обработку персональных данных"
+
+#: templates/school/home.html:210
+msgid "Send request"
+msgstr "Отправить заявку"
+
+#: templates/school/home.html:220
+msgid "We look forward to your visit"
+msgstr "Ждём вас в гости"
+
+#: templates/school/home.html:222
+msgid "Address"
+msgstr "Адрес"
+
+#: templates/school/home.html:229
+msgid "How to find us"
+msgstr "Как нас найти"
+
+#: templates/school/home.html:230
+msgid "Open in maps"
+msgstr "Открыть на карте"
+
+#: templates/school/news_detail.html:23
+msgid "More news"
+msgstr "Ещё новости"
+
+#: templates/school/news_list.html:3 templates/school/news_list.html:5
+msgid "Learning, ideas and everyday moments from Wisdom School."
+msgstr "Учёба, идеи и повседневные моменты из жизни Wisdom School."
+
+#: templates/school/news_list.html:5
+msgid "School news"
+msgstr "Новости школы"
+
+#: templates/school/news_list.html:10
+msgid "Categories"
+msgstr "Категории"
+
+#: templates/school/news_list.html:21
+msgid "Pages"
+msgstr "Страницы"
+
+#: templates/school/news_list.html:22
+msgid "Newer"
+msgstr "Новее"
+
+#: templates/school/news_list.html:24
+msgid "Older"
+msgstr "Старее"
+
+#: templates/school/news_list.html:27
+msgid "No news yet. Please check back soon."
+msgstr "Новостей пока нет. Загляните позже."
+
+#: templates/school/partials/news_card.html:7
+msgid "Read"
+msgstr "Читать"
+
+#: templates/school/partials/page_head.html:3
+#: templates/school/student_detail.html:9
+msgid "Breadcrumbs"
+msgstr "Навигационная цепочка"
+
+#: templates/school/partials/student_result.html:2
+msgid "View certificate"
+msgstr "Посмотреть сертификат"
+
+#: templates/school/privacy.html:4
+msgid "How we handle the information you share with Wisdom School."
+msgstr "Как мы обращаемся с информацией, которую вы передаёте Wisdom School."
+
+#: templates/school/privacy.html:8
+msgid "What we collect"
+msgstr "Что мы собираем"
+
+#: templates/school/privacy.html:9
+msgid ""
+"When you send an enquiry or a message, we receive the details you enter in "
+"the form: your name, contact details and your message."
+msgstr ""
+"Когда вы отправляете заявку или сообщение, мы получаем данные, которые вы "
+"указали в форме: имя, контакты и текст сообщения."
+
+#: templates/school/privacy.html:10
+msgid "How we use it"
+msgstr "Как мы их используем"
+
+#: templates/school/privacy.html:11
+msgid ""
+"We use this information only to respond to your enquiry and to help your "
+"family with admissions. We do not sell or share it with third parties."
+msgstr ""
+"Мы используем эти данные только для ответа на ваше обращение и помощи вашей "
+"семье с поступлением. Мы не продаём и не передаём их третьим лицам."
+
+#: templates/school/privacy.html:12
+msgid "Your choices"
+msgstr "Ваши права"
+
+#: templates/school/privacy.html:13
+msgid ""
+"You can ask us to correct or delete your information at any time by "
+"contacting the school."
+msgstr ""
+"Вы можете в любой момент попросить исправить или удалить ваши данные, "
+"связавшись со школой."
+
+#: templates/school/privacy.html:14
+msgid "Accessibility"
+msgstr "Доступность"
+
+#: templates/school/privacy.html:15
+msgid ""
+"We want everyone to be able to use this website. The site works on phones, "
+"tablets and computers, supports keyboard navigation and screen readers. If "
+"something is difficult to use, please let us know."
+msgstr ""
+"Мы хотим, чтобы сайтом мог пользоваться каждый. Сайт работает на телефонах, "
+"планшетах и компьютерах, поддерживает навигацию с клавиатуры и экранные "
+"дикторы. Если что-то неудобно, пожалуйста, сообщите нам."
+
+#: templates/school/student_detail.html:3 templates/school/student_list.html:3
+#: templates/school/student_table.html:3
+msgid "Achievements, certificates and plans of Wisdom School students."
+msgstr "Достижения, сертификаты и планы учеников Wisdom School."
+
+#: templates/school/student_detail.html:9
+#: templates/school/student_list.html:26
+msgid "Graduates"
+msgstr "Выпускники"
+
+#: templates/school/student_detail.html:25
+#: templates/school/student_table.html:17
+msgid "Certificates"
+msgstr "Сертификаты"
+
+#: templates/school/student_detail.html:26
+#: templates/school/student_detail.html:30
+#: templates/school/student_detail.html:36
+#: templates/school/student_detail.html:45
+msgid "Not added yet."
+msgstr "Пока не добавлено."
+
+#: templates/school/student_detail.html:29
+#: templates/school/student_table.html:18
+msgid "Sports results"
+msgstr "Спортивные результаты"
+
+#: templates/school/student_detail.html:33
+#: templates/school/student_table.html:19
+msgid "Planned universities"
+msgstr "Планируемые университеты"
+
+#: templates/school/student_detail.html:39
+#: templates/school/student_table.html:20
+msgid "Exam plan"
+msgstr "План экзаменов"
+
+#: templates/school/student_detail.html:43
+#, python-format
+msgid "Score: %(score)s"
+msgstr "Балл: %(score)s"
+
+#: templates/school/student_detail.html:43
+msgid "Planned"
+msgstr "Запланирован"
+
+#: templates/school/student_detail.html:48
+msgid "All graduates"
+msgstr "Все выпускники"
+
+#: templates/school/student_detail.html:48
+#: templates/school/student_table.html:41
+msgid "All classes"
+msgstr "Все классы"
+
+#: templates/school/student_list.html:6
+msgid "Our students"
+msgstr "Наши ученики"
+
+#: templates/school/student_list.html:6
+msgid ""
+"Choose a class to see its students: certificates, sports results, exam plans"
+" and the universities they are aiming for."
+msgstr ""
+"Выберите класс, чтобы увидеть его учеников: сертификаты, спортивные "
+"результаты, планы экзаменов и университеты, в которые они стремятся."
+
+#: templates/school/student_list.html:14
+msgid "Class"
+msgstr "Класс"
+
+#: templates/school/student_list.html:18 templates/school/student_list.html:29
+#: templates/school/student_table.html:7
+#, python-format
+msgid "Students: %(n)s"
+msgstr "Учеников: %(n)s"
+
+#: templates/school/student_list.html:35
+msgid "No student cards here yet."
+msgstr "Здесь пока нет карточек учеников."
+
+#: templates/school/student_table.html:7
+msgid ""
+"Where our graduates continue their studies and what they achieved at school."
+msgstr "Где продолжают учёбу наши выпускники и чего они добились в школе."
+
+#: templates/school/student_table.html:11
+msgid "Swipe the table sideways to see all columns"
+msgstr "Листайте таблицу вбок, чтобы увидеть все колонки"
+
+#: templates/school/student_table.html:16
+msgid "Student"
+msgstr "Ученик"
+
+#: templates/school/student_table.html:29
+msgid "Open card"
+msgstr "Открыть карточку"
+
+#: templates/unfold/helpers/userlinks.html:8
+msgid "Admin language"
+msgstr "Язык админки"

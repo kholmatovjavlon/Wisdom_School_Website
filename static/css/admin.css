@@ -1,0 +1,38 @@
+/* Wisdom School admin tweaks on top of the Unfold theme. */
+.ws-lang-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 16px; padding: 10px 12px; border-radius: 8px; background: #fbf3f3; border: 1px solid #eecaca; position: sticky; top: 0; z-index: 30; }
+.dark .ws-lang-bar { background: #2f0a0c; border-color: #551a1d; }
+.ws-lang-bar__title { font-weight: 600; margin-right: 4px; }
+.ws-lang-bar__btn { padding: 6px 14px; border-radius: 999px; border: 1px solid #e0a3a4; background: #fff; font-weight: 500; cursor: pointer; }
+.dark .ws-lang-bar__btn { background: transparent; color: inherit; }
+.ws-lang-bar__btn.is-active { background: #7a1f24; border-color: #7a1f24; color: #fff; }
+/* Header language switch */
+.ws-ui-lang { display: inline-flex; border: 1px solid #e9dfd1; border-radius: 999px; overflow: hidden; }
+.dark .ws-ui-lang { border-color: #4a3c38; }
+.ws-ui-lang form { display: contents; }
+.ws-ui-lang button { padding: 4px 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.ws-ui-lang button[aria-current] { background: #7a1f24; color: #fff; }
+/* The per-field tab groups are switched by the bar above, keep them small. */
+.ui-tabs-nav { margin-bottom: 4px !important; }
+/* Dashboard */
+.ws-dash { display: grid; gap: 24px; }
+.ws-dash__hello { padding: 28px; border-radius: 12px; background: linear-gradient(120deg, #5e1a1d, #7a1f24); color: #fff6e6; }
+.ws-dash__hello h1 { font-size: 26px; font-weight: 700; margin-bottom: 6px; }
+.ws-dash__hello p { color: #e9cfc0; }
+.ws-dash__stats { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.ws-stat { display: grid; gap: 4px; padding: 20px; border-radius: 12px; border: 1px solid #e9dfd1; background: #fff; transition: border-color .15s, box-shadow .15s; }
+.ws-stat:hover, .ws-action:hover { border-color: #e3a92f; box-shadow: 0 8px 24px rgba(61, 15, 18, .10); }
+.ws-stat .material-symbols-outlined { color: #b4494c; }
+.ws-stat b { font-size: 30px; line-height: 1.1; color: #241b1c; }
+.ws-stat span:last-child { color: #7d6b64; font-size: 14px; }
+.ws-stat--hi { background: #fbf3f3; border-color: #e0a3a4; }
+.ws-dash__title { font-size: 18px; font-weight: 600; }
+.ws-dash__actions { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.ws-action { display: flex; gap: 14px; align-items: center; padding: 18px 20px; border-radius: 12px; border: 1px solid #e9dfd1; background: #fff; }
+.ws-action .material-symbols-outlined { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; background: #f7e6bd; color: #8f620a; }
+.ws-action b { display: block; color: #241b1c; }
+.ws-action small { color: #7d6b64; font-size: 13px; }
+.dark .ws-stat, .dark .ws-action { background: #241b1c; border-color: #4a3c38; }
+.dark .ws-stat b, .dark .ws-action b { color: #f5efe6; }
+.dark .ws-stat span:last-child, .dark .ws-action small { color: #a8968a; }
+.dark .ws-stat--hi { background: #2f0a0c; border-color: #551a1d; }
+.dark .ws-action .material-symbols-outlined { background: #3d2a12; color: #edb93e; }

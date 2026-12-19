@@ -1,0 +1,44 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ page_title }} — Wisdom School{% endblock %}
+{% block description %}{% translate "Achievements, certificates and plans of Wisdom School students." %}{% endblock %}
+{% block head %}<meta name="robots" content="noindex, follow">{% endblock %}
+{% block content %}
+{% url 'student_list' as list_url %}{% translate "Students" as crumb %}
+{% if is_graduates %}{% translate "Where our graduates continue their studies and what they achieved at school." as lead %}{% else %}{% blocktranslate with n=students|length asvar lead %}Students: {{ n }}{% endblocktranslate %}{% endif %}
+{% include "school/partials/page_head.html" with title=page_title lead=lead crumb=crumb crumb_url=list_url %}
+<section class="section section--alt section--tight">
+  <div class="container">
+    <p class="table-hint">{% translate "Swipe the table sideways to see all columns" %} →</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="{{ page_title }}">
+      <table class="stable">
+        <thead>
+          <tr>
+            <th scope="col" class="stable__who">{% translate "Student" %}</th>
+            <th scope="col">{% include "school/partials/icon.html" with name="award" %}{% translate "Certificates" %}</th>
+            <th scope="col">{% include "school/partials/icon.html" with name="trophy" %}{% translate "Sports results" %}</th>
+            <th scope="col">{% include "school/partials/icon.html" with name="cap" %}{% translate "Planned universities" %}</th>
+            <th scope="col">{% include "school/partials/icon.html" with name="calendar" %}{% translate "Exam plan" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for student in students %}
+          <tr>
+            <th scope="row" class="stable__who">
+              <a href="{{ student.get_absolute_url }}">
+                <span class="student-photo student-photo--sm">{% include "school/partials/student_photo.html" %}</span>
+                <span><b>{{ student.full_name }}</b><small>{% if student.is_graduate %}{% translate "Graduate" %}{% if student.graduation_year %} {{ student.graduation_year }}{% endif %}{% else %}{% translate "Open card" %}{% endif %}</small></span>
+              </a>
+            </th>
+            <td>{% for r in student.certificates %}<div class="cell-item"><b>{{ r.title }}</b>{% if r.result %}<span class="chip chip--sm">{{ r.result }}</span>{% endif %}</div>{% empty %}<span class="dash">—</span>{% endfor %}</td>
+            <td>{% for r in student.sports %}<div class="cell-item"><b>{{ r.title }}</b>{% if r.result %}<span class="chip chip--sm">{{ r.result }}</span>{% endif %}</div>{% empty %}<span class="dash">—</span>{% endfor %}</td>
+            <td>{% for u in student.universities.all %}<div class="cell-item"><b>{{ u.name }}</b>{% if u.country %}<small>{{ u.country }}</small>{% endif %}</div>{% empty %}<span class="dash">—</span>{% endfor %}</td>
+            <td>{% for e in student.exams.all %}<div class="cell-item"><b>{{ e.display_name }}</b>{% if e.score %}<span class="chip chip--sm">{{ e.score }}</span>{% elif e.plan %}<small>{{ e.plan }}</small>{% endif %}{% if e.date %}<small>{{ e.date|date:"j E Y" }}</small>{% endif %}</div>{% empty %}<span class="dash">—</span>{% endfor %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:24px"><a class="link" href="{{ list_url }}">← {% translate "All classes" %}</a></p>
+  </div>
+</section>
+{% endblock %}
